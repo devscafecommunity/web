@@ -84,7 +84,7 @@ describe('parseColor', () => {
 
 describe('variantIndex', () => {
   it('mapeia cada variante para o índice do shader', () => {
-    expect(variantIndex('horizon')).toBe(0);
+    expect(variantIndex('cafe')).toBe(0);
     expect(variantIndex('drift')).toBe(1);
   });
 

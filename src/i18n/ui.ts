@@ -10,13 +10,10 @@ const pt = {
   'nav.switchLabel': 'Read this page in English',
 
   'home.title': "Dev's Café — comunidade de desenvolvedores",
-  'home.lead.a': 'Comunidade de desenvolvedores de Portugal e do Brasil. Código aberto, café e conversa no',
-  'home.lead.b': 'e no',
-  'home.lead.c': 'desde 2023.',
-  'home.moved.kicker': 'O que mudou',
-  'home.moved.title': 'O Discord ficou cheio. O que é para durar mora agora aqui.',
-  'home.moved.body':
-    'A conversa continua no servidor. A biblioteca, os projetos e as novidades passaram para o site, onde ficam fáceis de encontrar e abertos a quem não tem conta no Discord.',
+  'home.intro.kicker': 'Bem-vindo',
+  'home.intro.title': 'Um café para quem programa.',
+  'home.intro.body':
+    'Somos uma comunidade de desenvolvedores de Portugal e do Brasil. Aqui encontras a nossa biblioteca, os projetos que construímos em aberto e as novidades da comunidade.',
   'home.dest.library': 'Livros, artigos e cursos escritos pela comunidade, com o código-fonte aberto.',
   'home.dest.projects': 'O que estamos a construir: motores de jogo, ferramentas e aplicações web.',
   'home.dest.blog': 'Atualizações do site e da comunidade.',
@@ -105,13 +102,10 @@ const en: Readonly<Record<UiKey, string>> = {
   'nav.switchLabel': 'Ler esta página em português',
 
   'home.title': "Dev's Café — developer community",
-  'home.lead.a': 'A developer community from Portugal and Brazil. Open source, coffee and conversation on',
-  'home.lead.b': 'and',
-  'home.lead.c': 'since 2023.',
-  'home.moved.kicker': 'What changed',
-  'home.moved.title': 'Discord got crowded. What is meant to last now lives here.',
-  'home.moved.body':
-    'The conversation stays on the server. The library, the projects and the news moved to the site, where they are easy to find and open to people without a Discord account.',
+  'home.intro.kicker': 'Welcome',
+  'home.intro.title': 'A café for people who code.',
+  'home.intro.body':
+    'We are a developer community from Portugal and Brazil. Here you will find our library, the projects we build in the open and news from the community.',
   'home.dest.library': 'Books, papers and courses written by the community, with open sources.',
   'home.dest.projects': 'What we are building: game engines, tools and web apps.',
   'home.dest.blog': 'Updates about the site and the community.',

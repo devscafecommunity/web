@@ -25,24 +25,18 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
 <Base lang={lang} title={t(lang, 'home.title')} current="home" alternate={route('home', otherLang(lang))}>
   <section class="hero">
     <div class="wrap hero__text">
-      <h1 class="visually-hidden">{site.name}</h1>
-      <p class="hero__lead">
-        {t(lang, 'home.lead.a')}{' '}
-        <a href={site.discord} rel="noopener">Discord</a>{' '}
-        {t(lang, 'home.lead.b')}{' '}
-        <a href={site.github} rel="noopener">GitHub</a>, {t(lang, 'home.lead.c')}
-      </p>
+      <h1 class="hero__title">{site.name} Community</h1>
     </div>
     <div class="hero__scene">
-      <DitherCanvas variant="horizon" seed={3} pixel={4} />
+      <DitherCanvas variant="cafe" seed={3} pixel={4} />
     </div>
   </section>
 
   <section class="section wrap moved">
     <div class="moved__intro stack-m">
-      <p class="kicker">{t(lang, 'home.moved.kicker')}</p>
-      <h2 class="title-l">{t(lang, 'home.moved.title')}</h2>
-      <p class="lead muted">{t(lang, 'home.moved.body')}</p>
+      <p class="kicker">{t(lang, 'home.intro.kicker')}</p>
+      <h2 class="title-l">{t(lang, 'home.intro.title')}</h2>
+      <p class="lead muted">{t(lang, 'home.intro.body')}</p>
     </div>
     <ol class="dest" role="list">
       {
@@ -128,17 +122,14 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
     padding-block: clamp(1.5rem, 1rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 3rem);
   }
 
-  .hero__lead {
-    max-width: 22em;
-    font-size: var(--step-3);
-    line-height: 1.12;
-    letter-spacing: -0.025em;
-    text-wrap: balance;
+  .hero__title {
+    font-size: var(--step-4);
+    letter-spacing: -0.035em;
   }
 
   .hero__scene {
     flex: 1;
-    min-height: 44svh;
+    min-height: 52svh;
     position: relative;
   }
 

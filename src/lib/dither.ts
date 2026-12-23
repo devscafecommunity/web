@@ -99,7 +99,7 @@ function clamp01(value: number): number {
   return Math.min(1, Math.max(0, value));
 }
 
-export const DITHER_VARIANTS = ['horizon', 'drift'] as const;
+export const DITHER_VARIANTS = ['cafe', 'drift'] as const;
 export type DitherVariant = (typeof DITHER_VARIANTS)[number];
 
 /** Índice numérico passado ao shader como uniform. */

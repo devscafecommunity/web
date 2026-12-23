@@ -1,14 +1,12 @@
 ---
 title: A new site for Dev's Café
-description: Discord got crowded, so the library, the projects and the news now live here.
+description: The library, the projects and community news now have a home of their own.
 date: 2026-12-23
 author: Pedro Kaleb
 tags: [site, community]
 ---
 
-The Discord server grew to the point where important things got lost between channels. A message with a book, a link to a project or an announcement is buried within days, and people who arrive later never find it.
-
-This site fixes that. The conversation stays on Discord; what is meant to last moves here.
+Dev's Café has a new site. The conversation stays on Discord; this is where we keep what is meant to last and should be easy to find, even if you have just arrived.
 
 ## What you can see today
 

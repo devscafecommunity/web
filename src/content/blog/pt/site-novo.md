@@ -1,14 +1,12 @@
 ---
 title: Um site novo para o Dev's Café
-description: O Discord ficou cheio, por isso a biblioteca, os projetos e as novidades passam a viver aqui.
+description: A biblioteca, os projetos e as novidades da comunidade têm agora um sítio próprio.
 date: 2026-12-23
 author: Pedro Kaleb
 tags: [site, comunidade]
 ---
 
-O servidor de Discord cresceu ao ponto de as coisas importantes se perderem entre canais. Uma mensagem com um livro, o link de um projeto ou um aviso acabam enterrados em poucos dias, e quem chega depois não os encontra.
-
-Este site resolve isso. A conversa fica no Discord; o que é para durar passa para aqui.
+O Dev's Café tem um site novo. A conversa continua no Discord; aqui fica o que é para durar e deve ser fácil de encontrar, mesmo para quem acabou de chegar.
 
 ## O que já podes ver
 
