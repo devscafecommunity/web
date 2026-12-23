@@ -26,7 +26,7 @@ export const team: readonly TeamMember[] = [
   { name: 'Matheus Evangelista', handle: 'Tardis2001', role: { pt: 'Jogos e sistemas', en: 'Games and systems' } },
   { name: 'Matheus Garcias', handle: '0xdeadbad', role: { pt: 'Redes e segurança', en: 'Networking and security' } },
   { name: 'Denner6', handle: 'Denner6', role: { pt: 'Full-stack', en: 'Full-stack' } },
-  { name: 'Ryder Z.', handle: 'ryder-sec', role: { pt: 'Cibersegurança', en: 'Cyber security' } },
+  { name: 'Ryder Z.', handle: 'artur-ryder', role: { pt: 'Cibersegurança', en: 'Cyber security' } },
 ];
 
 export function avatarUrl(handle: string, size = 160): string {
