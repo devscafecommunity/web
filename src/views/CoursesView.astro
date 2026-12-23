@@ -1,0 +1,56 @@
+---
+import ContentShell from '@/components/ContentShell.astro';
+import SearchList from '@/components/SearchList.astro';
+import { pick, t, type Lang } from '@/i18n';
+import { guides } from '@/data/library';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<ContentShell lang={lang} section="courses">
+  <SearchList lang={lang} id="pesquisa-cursos">
+    <ul class="rows" role="list">
+      {
+        guides.map((guide) => (
+          <li
+            class="row"
+            data-search={[guide.title, guide.summary.pt, guide.summary.en, ...(guide.modules ?? [])].join(' ')}
+          >
+            <p class="mono muted">
+              {guide.modules ? `${guide.modules.length} ${t(lang, 'library.modules')}` : t(lang, 'library.guide')}
+            </p>
+            <div class="stack-s">
+              <h2 class="row__title">
+                <a href={guide.href} rel="noopener">
+                  {guide.title}
+                </a>
+              </h2>
+              <p class="row__summary">{pick(guide.summary, lang)}</p>
+              {guide.modules && (
+                <ol class="modules mono muted" lang="pt">
+                  {guide.modules.map((module) => (
+                    <li>{module}</li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </SearchList>
+</ContentShell>
+
+<style>
+  .modules {
+    columns: 2 14rem;
+    column-gap: 2rem;
+    padding-left: 2.2em;
+    margin-top: 1rem;
+    line-height: 1.9;
+  }
+</style>

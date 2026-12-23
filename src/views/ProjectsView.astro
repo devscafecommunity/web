@@ -1,0 +1,158 @@
+---
+import Base from '@/layouts/Base.astro';
+import DitherCanvas from '@/components/DitherCanvas.astro';
+import StudioBand from '@/components/StudioBand.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { otherLang, route, t, type Lang } from '@/i18n';
+import type { UiKey } from '@/i18n/ui';
+import { allProjects, usedCategories, type Category } from '@/data/projects';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const projects = allProjects();
+const categories = usedCategories(projects);
+const label = (category: Category): string => t(lang, `category.${category}` as UiKey);
+---
+
+<Base
+  lang={lang}
+  title={t(lang, 'projects.title')}
+  description={t(lang, 'projects.lead')}
+  current="projects"
+  alternate={route('projects', otherLang(lang))}
+>
+  <header class="page-head">
+    <div class="page-head__dither"><DitherCanvas variant="drift" seed={5} /></div>
+    <div class="wrap page-head__text stack-m">
+      <h1 class="title-xl">{t(lang, 'projects.title')}</h1>
+      <p class="lead">{t(lang, 'projects.lead')}</p>
+    </div>
+  </header>
+
+  <section class="wrap showcase">
+    <div class="studio-slot"><StudioBand lang={lang} /></div>
+    <div class="filters" role="group" aria-label={t(lang, 'projects.filter')} data-filters hidden>
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">
+        {t(lang, 'projects.all')} <span class="filter__count">{projects.length}</span>
+      </button>
+      {
+        categories.map((category) => (
+          <button type="button" class="filter" data-filter={category} aria-pressed="false">
+            {label(category)}{' '}
+            <span class="filter__count">{projects.filter((p) => p.category === category).length}</span>
+          </button>
+        ))
+      }
+    </div>
+    <p class="visually-hidden" aria-live="polite" data-count data-label={t(lang, 'projects.count')}></p>
+
+    <div class="grid" data-grid>
+      {projects.map((project) => <ProjectCard project={project} lang={lang} />)}
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Sem JavaScript a lista aparece completa; os filtros só surgem quando funcionam.
+  const filters = document.querySelector<HTMLElement>('[data-filters]');
+  const grid = document.querySelector<HTMLElement>('[data-grid]');
+  const count = document.querySelector<HTMLElement>('[data-count]');
+
+  if (filters && grid) {
+    filters.hidden = false;
+    const buttons = [...filters.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const cards = [...grid.querySelectorAll<HTMLElement>('[data-category]')];
+
+    const apply = (filter: string): void => {
+      let shown = 0;
+      for (const card of cards) {
+        const match = filter === 'all' || card.dataset['category'] === filter;
+        card.hidden = !match;
+        if (match) shown++;
+      }
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset['filter'] === filter));
+      }
+      if (count) count.textContent = `${shown} ${count.dataset['label'] ?? ''}`;
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const filter = button.dataset['filter'] ?? 'all';
+        apply(filter);
+        const url = new URL(window.location.href);
+        if (filter === 'all') url.hash = '';
+        else url.hash = filter;
+        history.replaceState(null, '', url);
+      });
+    }
+
+    const initial = window.location.hash.slice(1);
+    if (buttons.some((button) => button.dataset['filter'] === initial)) apply(initial);
+  }
+</script>
+
+<style>
+  .studio-slot {
+    margin-bottom: 2.5rem;
+  }
+
+  .showcase {
+    padding-block: 2.5rem var(--section);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .filter {
+    min-height: 44px;
+    padding: 0.5em 0.95em;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: var(--step-0);
+    cursor: pointer;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease,
+      background-color 120ms ease;
+  }
+
+  .filter:hover {
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+
+  .filter[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+
+  .filter__count {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    opacity: 0.7;
+    margin-left: 0.25em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .grid :global([hidden]) {
+    display: none;
+  }
+</style>

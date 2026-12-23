@@ -1,0 +1,300 @@
+{
+  "generatedAt": "2026-12-23T12:12:34.358Z",
+  "repos": {
+    "devscafecommunity/-KeyNihon-": {
+      "stars": 0,
+      "pushedAt": "2026-12-22T12:07:00Z",
+      "archived": false
+    },
+    "devscafecommunity/.github": {
+      "stars": 0,
+      "pushedAt": "2026-04-08T16:00:55Z",
+      "archived": false
+    },
+    "devscafecommunity/caf-pack": {
+      "stars": 0,
+      "pushedAt": "2026-11-23T01:58:39Z",
+      "archived": false
+    },
+    "devscafecommunity/cafe": {
+      "stars": 0,
+      "pushedAt": "2023-07-15T18:19:08Z",
+      "archived": false
+    },
+    "devscafecommunity/CafeWithCode_Course": {
+      "stars": 4,
+      "pushedAt": "2024-09-25T19:30:59Z",
+      "archived": false
+    },
+    "devscafecommunity/caffeine": {
+      "stars": 3,
+      "pushedAt": "2026-11-27T03:07:07Z",
+      "archived": false
+    },
+    "devscafecommunity/caffeine-website": {
+      "stars": 0,
+      "pushedAt": "2026-12-09T17:39:02Z",
+      "archived": false
+    },
+    "devscafecommunity/changelog-reports": {
+      "stars": 0,
+      "pushedAt": "2025-07-24T16:56:44Z",
+      "archived": false
+    },
+    "devscafecommunity/chess_api": {
+      "stars": 0,
+      "pushedAt": "2024-04-26T00:54:11Z",
+      "archived": false
+    },
+    "devscafecommunity/city-must-grow": {
+      "stars": 1,
+      "pushedAt": "2026-12-23T11:27:05Z",
+      "archived": false
+    },
+    "devscafecommunity/codeforge": {
+      "stars": 1,
+      "pushedAt": "2024-05-04T19:01:25Z",
+      "archived": false
+    },
+    "devscafecommunity/CompressRedux": {
+      "stars": 1,
+      "pushedAt": "2026-07-17T21:55:14Z",
+      "archived": false
+    },
+    "devscafecommunity/Convoy": {
+      "stars": 0,
+      "pushedAt": "2026-09-23T14:07:53Z",
+      "archived": true
+    },
+    "devscafecommunity/dev-docs": {
+      "stars": 0,
+      "pushedAt": "2023-09-22T13:32:17Z",
+      "archived": false
+    },
+    "devscafecommunity/devbooks": {
+      "stars": 0,
+      "pushedAt": "2026-05-27T14:34:53Z",
+      "archived": false
+    },
+    "devscafecommunity/devpapers": {
+      "stars": 0,
+      "pushedAt": "2026-05-27T16:37:49Z",
+      "archived": false
+    },
+    "devscafecommunity/devradio-desktop": {
+      "stars": 0,
+      "pushedAt": "2025-06-20T11:33:19Z",
+      "archived": false
+    },
+    "devscafecommunity/devsite-notion-blog-boilerplate": {
+      "stars": 1,
+      "pushedAt": "2025-01-21T22:08:33Z",
+      "archived": false
+    },
+    "devscafecommunity/devsopenchat": {
+      "stars": 0,
+      "pushedAt": "2023-05-24T01:33:38Z",
+      "archived": false
+    },
+    "devscafecommunity/discord-webhook-emitter": {
+      "stars": 0,
+      "pushedAt": "2026-04-07T23:32:11Z",
+      "archived": false
+    },
+    "devscafecommunity/docnest": {
+      "stars": 0,
+      "pushedAt": "2024-12-04T12:21:24Z",
+      "archived": false
+    },
+    "devscafecommunity/docs-content-search-engine": {
+      "stars": 0,
+      "pushedAt": "2024-09-13T10:08:10Z",
+      "archived": false
+    },
+    "devscafecommunity/doppio-plugins": {
+      "stars": 0,
+      "pushedAt": "2026-11-10T00:01:33Z",
+      "archived": false
+    },
+    "devscafecommunity/featManga": {
+      "stars": 2,
+      "pushedAt": "2026-01-29T05:37:41Z",
+      "archived": false
+    },
+    "devscafecommunity/GitOverview": {
+      "stars": 0,
+      "pushedAt": "2026-01-30T07:29:31Z",
+      "archived": false
+    },
+    "devscafecommunity/gitscore": {
+      "stars": 3,
+      "pushedAt": "2025-07-03T11:04:55Z",
+      "archived": false
+    },
+    "devscafecommunity/goshare": {
+      "stars": 1,
+      "pushedAt": "2024-03-28T15:31:14Z",
+      "archived": false
+    },
+    "devscafecommunity/lost-souls-labrinth": {
+      "stars": 0,
+      "pushedAt": "2024-04-21T22:42:25Z",
+      "archived": false
+    },
+    "devscafecommunity/lucy": {
+      "stars": 0,
+      "pushedAt": "2026-03-30T16:32:20Z",
+      "archived": false
+    },
+    "devscafecommunity/meapps": {
+      "stars": 0,
+      "pushedAt": "2026-11-24T21:56:49Z",
+      "archived": false
+    },
+    "devscafecommunity/mimi": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T03:03:26Z",
+      "archived": false
+    },
+    "devscafecommunity/mine-server": {
+      "stars": 0,
+      "pushedAt": "2025-01-22T22:46:47Z",
+      "archived": false
+    },
+    "devscafecommunity/mpdb": {
+      "stars": 1,
+      "pushedAt": "2024-04-21T20:34:44Z",
+      "archived": false
+    },
+    "devscafecommunity/PadroesdeCommit": {
+      "stars": 0,
+      "pushedAt": "2022-12-07T10:06:30Z",
+      "archived": false
+    },
+    "devscafecommunity/passterm": {
+      "stars": 0,
+      "pushedAt": "2026-04-14T08:00:59Z",
+      "archived": false
+    },
+    "devscafecommunity/poo_principles_with_csharp": {
+      "stars": 0,
+      "pushedAt": "2023-08-11T15:38:15Z",
+      "archived": false
+    },
+    "devscafecommunity/regex-ide": {
+      "stars": 1,
+      "pushedAt": "2026-01-29T12:45:51Z",
+      "archived": false
+    },
+    "devscafecommunity/sasip": {
+      "stars": 0,
+      "pushedAt": "2026-04-06T01:10:18Z",
+      "archived": false
+    },
+    "devscafecommunity/SciTok": {
+      "stars": 3,
+      "pushedAt": "2026-01-29T03:35:18Z",
+      "archived": false
+    },
+    "devscafecommunity/ScriptPilot": {
+      "stars": 2,
+      "pushedAt": "2026-03-01T13:44:17Z",
+      "archived": false
+    },
+    "devscafecommunity/sprintly": {
+      "stars": 0,
+      "pushedAt": "2026-01-29T05:43:04Z",
+      "archived": false
+    },
+    "devscafecommunity/stoat.ts": {
+      "stars": 0,
+      "pushedAt": "2026-08-18T19:17:58Z",
+      "archived": false
+    },
+    "devscafecommunity/synthlabz": {
+      "stars": 0,
+      "pushedAt": "2026-11-28T21:59:06Z",
+      "archived": false
+    },
+    "devscafecommunity/Text-RPG": {
+      "stars": 1,
+      "pushedAt": "2024-04-15T16:10:11Z",
+      "archived": false
+    },
+    "devscafecommunity/vox": {
+      "stars": 0,
+      "pushedAt": "2026-07-10T16:13:38Z",
+      "archived": false
+    },
+    "devscafecommunity/WaveShaper": {
+      "stars": 0,
+      "pushedAt": "2026-09-23T12:09:23Z",
+      "archived": true
+    },
+    "devscafecommunity/web": {
+      "stars": 0,
+      "pushedAt": "2026-12-23T11:03:19Z",
+      "archived": false
+    },
+    "dryadlang/.github": {
+      "stars": 0,
+      "pushedAt": "2026-10-29T17:06:05Z",
+      "archived": false
+    },
+    "dryadlang/data-postgres": {
+      "stars": 1,
+      "pushedAt": "2026-11-28T21:51:14Z",
+      "archived": false
+    },
+    "dryadlang/docs": {
+      "stars": 0,
+      "pushedAt": "2026-11-29T16:29:21Z",
+      "archived": false
+    },
+    "dryadlang/Dryad": {
+      "stars": 9,
+      "pushedAt": "2026-11-29T10:45:09Z",
+      "archived": false
+    },
+    "dryadlang/dryad-vscode": {
+      "stars": 2,
+      "pushedAt": "2023-06-29T04:24:30Z",
+      "archived": false
+    },
+    "dryadlang/dryadlangrepo-website": {
+      "stars": 0,
+      "pushedAt": "2026-11-29T13:38:23Z",
+      "archived": false
+    },
+    "dryadlang/fern": {
+      "stars": 1,
+      "pushedAt": "2026-12-02T16:32:07Z",
+      "archived": false
+    },
+    "dryadlang/oak": {
+      "stars": 1,
+      "pushedAt": "2026-11-29T13:46:55Z",
+      "archived": false
+    },
+    "dryadlang/oak-website": {
+      "stars": 0,
+      "pushedAt": "2026-11-29T11:07:50Z",
+      "archived": false
+    },
+    "dryadlang/prototype": {
+      "stars": 2,
+      "pushedAt": "2024-10-04T08:16:38Z",
+      "archived": true
+    },
+    "dryadlang/registry": {
+      "stars": 0,
+      "pushedAt": "2026-11-29T11:08:07Z",
+      "archived": false
+    },
+    "dryadlang/source": {
+      "stars": 0,
+      "pushedAt": "2026-12-02T11:54:11Z",
+      "archived": false
+    }
+  }
+}

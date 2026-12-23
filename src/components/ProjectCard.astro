@@ -1,0 +1,145 @@
+---
+import { pick, t, type Lang } from '@/i18n';
+import type { ProjectView } from '@/data/projects';
+import { formatDate } from '@/i18n';
+
+interface Props {
+  project: ProjectView;
+  lang: Lang;
+  large?: boolean;
+}
+
+const { project, lang, large = false } = Astro.props;
+---
+
+<article class:list={['project', { 'project--large': large }]} data-category={project.category}>
+  <header class="project__head">
+    <h3 class="project__name">
+      <a href={project.url} rel="noopener">{project.name}</a>
+    </h3>
+    <div class="tags">
+      {project.category === 'affiliated' && <span class="tag tag--solid">{t(lang, 'projects.affiliated')}</span>}
+      {project.status === 'archived' && <span class="tag">{t(lang, 'projects.archived')}</span>}
+      {project.status === 'design' && <span class="tag">{t(lang, 'projects.design')}</span>}
+    </div>
+  </header>
+  <p class="project__summary">{pick(project.summary, lang)}</p>
+  <footer class="project__meta mono muted">
+    <span>{project.stack.join(' · ')}</span>
+    {
+      project.stars !== null && project.stars > 0 && (
+        <span>
+          ★ {project.stars}
+          <span class="visually-hidden">{t(lang, 'projects.stars')}</span>
+        </span>
+      )
+    }
+    {
+      project.pushedAt && (
+        <span>
+          {t(lang, 'projects.updated')}{' '}
+          <time datetime={project.pushedAt.toISOString()}>{formatDate(project.pushedAt, lang)}</time>
+        </span>
+      )
+    }
+  </footer>
+  {
+    project.links && project.links.length > 0 && (
+      <p class="project__links">
+        {project.links.map((link) => (
+          <a href={link.href} rel="noopener">
+            {pick(link.label, lang)} ↗
+          </a>
+        ))}
+        <a href={project.url} rel="noopener">
+          {t(lang, 'projects.repo')} ↗
+        </a>
+      </p>
+    )
+  }
+</article>
+
+<style>
+  .project {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.6rem var(--pad, 1.5rem) 1.5rem;
+    background: var(--bg);
+    transition: background-color 160ms ease;
+  }
+
+  /* Canto em dither que cresce no hover. */
+  .project::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background-image: var(--dither-25);
+    image-rendering: pixelated;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent);
+    mask-image: linear-gradient(to left, #000, transparent);
+    opacity: 0;
+    transition: opacity 200ms ease;
+    pointer-events: none;
+  }
+
+  .project:hover::after,
+  .project:focus-within::after {
+    opacity: 0.22;
+  }
+
+  .project > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .project__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+
+  .project__name {
+    font-size: var(--step-2);
+  }
+
+  .project--large .project__name {
+    font-size: var(--step-4);
+  }
+
+  .project__name a {
+    text-decoration-thickness: 0.06em;
+  }
+
+  .project__summary {
+    max-width: 58ch;
+    flex: 1;
+  }
+
+  .project--large .project__summary {
+    font-size: var(--step-1);
+    line-height: 1.4;
+  }
+
+  .project__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .project__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+
+  .project__links a {
+    padding-block: 0.4rem;
+  }
+</style>

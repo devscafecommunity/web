@@ -1,0 +1,362 @@
+---
+import { Image } from 'astro:assets';
+import Base from '@/layouts/Base.astro';
+import foundersArt from '@/assets/banners/founders.jpg';
+import foundersNatalArt from '@/assets/banners/founders-natal.jpg';
+import DitherCanvas from '@/components/DitherCanvas.astro';
+import StudioBand from '@/components/StudioBand.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import PostList from '@/components/PostList.astro';
+import { otherLang, pick, route, t, type Lang, type RouteKey } from '@/i18n';
+import { featuredProjects } from '@/data/projects';
+import { avatarUrl, profileUrl, site, team } from '@/data/site';
+import { getPosts } from '@/utils/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const featured = featuredProjects();
+const posts = (await getPosts(lang)).slice(0, 3);
+const destinations: { key: RouteKey; label: string; text: string }[] = [
+  { key: 'content', label: t(lang, 'nav.content'), text: t(lang, 'home.dest.library') },
+  { key: 'projects', label: t(lang, 'nav.projects'), text: t(lang, 'home.dest.projects') },
+  { key: 'blog', label: t(lang, 'nav.blog'), text: t(lang, 'home.dest.blog') },
+];
+---
+
+<Base lang={lang} title={t(lang, 'home.title')} current="home" alternate={route('home', otherLang(lang))}>
+  <section class="hero">
+    <div class="wrap hero__text">
+      <h1 class="hero__title">{site.name} Community</h1>
+    </div>
+    <div class="hero__scene">
+      <DitherCanvas variant="cafe" seed={3} pixel={4} />
+    </div>
+  </section>
+
+  <section class="section wrap moved">
+    <div class="moved__intro stack-m">
+      <p class="kicker">{t(lang, 'home.intro.kicker')}</p>
+      <h2 class="title-l">{t(lang, 'home.intro.title')}</h2>
+      <p class="lead muted">{t(lang, 'home.intro.body')}</p>
+    </div>
+    <ol class="dest" role="list">
+      {
+        destinations.map((item, index) => (
+          <li>
+            <a class="dest__row" href={route(item.key, lang)}>
+              <span class="mono muted">0{index + 1}</span>
+              <span class="dest__label">{item.label}</span>
+              <span class="dest__text muted">{item.text}</span>
+              <span class="dest__arrow" aria-hidden="true">
+                →
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="section wrap stack-l">
+    <div class="stack-s">
+      <p class="kicker">{t(lang, 'home.featured.kicker')}</p>
+      <h2 class="title-l">{t(lang, 'home.featured.title')}</h2>
+    </div>
+    <div class="featured">
+      {featured.map((project) => <ProjectCard project={project} lang={lang} large />)}
+    </div>
+    <p><a class="button" href={route('projects', lang)}>{t(lang, 'home.featured.all')} →</a></p>
+  </section>
+
+  <div class="wrap"><StudioBand lang={lang} /></div>
+
+  <section class="section wrap stack-l">
+    <div class="stack-s">
+      <p class="kicker">{t(lang, 'home.posts.kicker')}</p>
+      <h2 class="title-l">{t(lang, 'home.posts.title')}</h2>
+    </div>
+    <PostList posts={posts} lang={lang} />
+    <p><a class="button" href={route('blog', lang)}>{t(lang, 'home.posts.all')} →</a></p>
+  </section>
+
+  <section class="section wrap stack-l">
+    <div class="stack-s">
+      <p class="kicker">{t(lang, 'home.team.kicker')}</p>
+      <h2 class="title-l">{t(lang, 'home.team.title')}</h2>
+    </div>
+    <figure class="team__art art-frame art-frame--reveal" data-team-art>
+      <Image
+        class="art"
+        src={foundersArt}
+        alt={t(lang, 'art.founders')}
+        widths={[640, 1024, 1600]}
+        sizes="(min-width: 82rem) 78rem, 100vw"
+        loading="lazy"
+        data-season="default"
+      />
+      <Image
+        class="art"
+        src={foundersNatalArt}
+        alt={t(lang, 'art.founders')}
+        widths={[640, 1024, 1600]}
+        sizes="(min-width: 82rem) 78rem, 100vw"
+        loading="lazy"
+        data-season="natal"
+        hidden
+      />
+    </figure>
+    <ul class="team" role="list">
+      {
+        team.map((member) => (
+          <li>
+            <a class="member" href={profileUrl(member.handle)} rel="noopener">
+              <img src={avatarUrl(member.handle, 40)} alt="" width="72" height="72" loading="lazy" decoding="async" />
+              <span>
+                <span class="member__name">{member.name}</span>
+                <span class="mono muted member__role">{pick(member.role, lang)}</span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="join">
+    <div class="join__dither"><DitherCanvas variant="drift" seed={11} pixel={4} /></div>
+    <div class="wrap join__text stack-m">
+      <h2 class="title-xl">{t(lang, 'home.join.title')}</h2>
+      <p class="lead">{t(lang, 'home.join.body')}</p>
+      <p class="join__actions">
+        <a class="button button--solid" href={site.discord} rel="noopener">{t(lang, 'home.join.discord')}</a>
+        <a class="button" href={site.github} rel="noopener">{t(lang, 'home.join.github')}</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Em dezembro a equipa veste-se a rigor.
+  if (new Date().getMonth() === 11) {
+    document.querySelectorAll<HTMLElement>('[data-team-art]').forEach((frame) => {
+      frame.querySelectorAll<HTMLImageElement>('img[data-season]').forEach((img) => {
+        img.hidden = img.dataset['season'] !== 'natal';
+      });
+    });
+  }
+</script>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 4.5rem);
+  }
+
+  .hero__text {
+    padding-block: clamp(1.5rem, 1rem + 3vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+
+  .hero__title {
+    font-size: var(--step-4);
+    letter-spacing: -0.035em;
+  }
+
+  .hero__scene {
+    flex: 1;
+    min-height: 52svh;
+    position: relative;
+  }
+
+  .hero__scene :global(canvas) {
+    position: absolute;
+    inset: 0;
+  }
+
+  .moved {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem clamp(2rem, 5vw, 6rem);
+    align-items: start;
+  }
+
+  @media (max-width: 60rem) {
+    .moved {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .dest {
+    border-top: 1px solid var(--line);
+  }
+
+  .dest__row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.5rem 1fr auto;
+    align-items: baseline;
+    gap: 0.2rem 1rem;
+    padding: 1.4rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .dest__row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--dither-25);
+    image-rendering: pixelated;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 60%);
+    mask-image: linear-gradient(to left, #000, transparent 60%);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .dest__row:hover::before,
+  .dest__row:focus-visible::before {
+    opacity: 0.3;
+  }
+
+  .dest__row > * {
+    position: relative;
+  }
+
+  .dest__label {
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .dest__text {
+    grid-column: 2;
+    max-width: 40ch;
+  }
+
+  .dest__arrow {
+    grid-row: 1;
+    grid-column: 3;
+    font-size: var(--step-2);
+    transition: transform 180ms ease;
+  }
+
+  .dest__row:hover .dest__arrow {
+    transform: translateX(0.3rem);
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .featured :global(.project) {
+    --pad: clamp(1.25rem, 3vw, 2.5rem);
+    padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  .team__art {
+    aspect-ratio: 2 / 1;
+    border: 1px solid var(--line);
+  }
+
+  .team__art :global(img) {
+    object-position: 50% 38%;
+  }
+
+  .team__art :global(img[hidden]) {
+    display: none;
+  }
+
+  .team {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+    gap: 1.5rem 2rem;
+  }
+
+  .member {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 72px;
+    text-decoration: none;
+  }
+
+  /* Avatar pedido a 40px e ampliado sem suavização: fica em píxeis grandes. */
+  .member img {
+    flex: none;
+    width: 72px;
+    height: 72px;
+    image-rendering: pixelated;
+    filter: grayscale(1) contrast(1.15);
+    background: var(--surface);
+  }
+
+  .member__name {
+    display: block;
+    font-weight: 500;
+    text-decoration: underline;
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.18em;
+  }
+
+  .member__role {
+    display: block;
+  }
+
+  .member:hover img {
+    filter: grayscale(1) contrast(1.4);
+  }
+
+  .join {
+    position: relative;
+    margin-top: var(--section);
+    border-top: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .join__dither {
+    position: absolute;
+    inset: 0;
+    opacity: 0.5;
+    -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 85%);
+    mask-image: linear-gradient(to right, transparent 25%, #000 85%);
+  }
+
+  .join__text {
+    position: relative;
+    padding-block: var(--section);
+  }
+
+  .join__text :global(.lead) {
+    max-width: 42ch;
+  }
+
+  .join__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .join .button {
+    background: var(--bg);
+  }
+
+  .join .button--solid {
+    background: var(--ink);
+  }
+
+  .join .button:hover {
+    background: var(--ink);
+  }
+
+  .join .button--solid:hover {
+    background: var(--bg);
+  }
+</style>
