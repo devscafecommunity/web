@@ -1,0 +1,50 @@
+---
+import Base from '@/layouts/Base.astro';
+import DitherCanvas from '@/components/DitherCanvas.astro';
+import { route, t } from '@/i18n';
+---
+
+<Base lang="pt" title={t('pt', 'notfound.title')} alternate={route('home', 'en')}>
+  <section class="lost">
+    <div class="wrap lost__text stack-m">
+      <p class="kicker">404</p>
+      <h1 class="title-xl">{t('pt', 'notfound.title')}</h1>
+      <p class="lead muted">{t('pt', 'notfound.body')}</p>
+      <p class="lead muted" lang="en">{t('en', 'notfound.body')}</p>
+      <p class="lost__links">
+        <a class="button button--solid" href={route('home', 'pt')}>{t('pt', 'notfound.home')}</a>
+        <a class="button" href={route('home', 'en')} lang="en">{t('en', 'notfound.home')}</a>
+      </p>
+    </div>
+    <div class="lost__scene"><DitherCanvas variant="horizon" seed={21} /></div>
+  </section>
+</Base>
+
+<style>
+  .lost {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 4.5rem);
+  }
+
+  .lost__text {
+    padding-block: clamp(2rem, 6vw, 5rem) 2rem;
+  }
+
+  .lost__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .lost__scene {
+    flex: 1;
+    min-height: 30svh;
+    position: relative;
+  }
+
+  .lost__scene :global(canvas) {
+    position: absolute;
+    inset: 0;
+  }
+</style>

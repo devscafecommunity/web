@@ -1,0 +1,40 @@
+---
+import Base from '@/layouts/Base.astro';
+import DitherCanvas from '@/components/DitherCanvas.astro';
+import PostList from '@/components/PostList.astro';
+import { otherLang, route, t, type Lang } from '@/i18n';
+import { getPosts } from '@/utils/posts';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const posts = await getPosts(lang);
+---
+
+<Base
+  lang={lang}
+  title={t(lang, 'blog.title')}
+  description={t(lang, 'blog.lead')}
+  current="blog"
+  alternate={route('blog', otherLang(lang))}
+>
+  <header class="page-head">
+    <div class="page-head__dither"><DitherCanvas variant="drift" seed={2} /></div>
+    <div class="wrap page-head__text stack-m">
+      <h1 class="title-xl">{t(lang, 'blog.title')}</h1>
+      <p class="lead">{t(lang, 'blog.lead')}</p>
+      <p class="mono"><a href={lang === 'pt' ? '/rss.xml' : '/en/rss.xml'}>{t(lang, 'blog.rss')}</a></p>
+    </div>
+  </header>
+  <section class="wrap list">
+    <PostList posts={posts} lang={lang} />
+  </section>
+</Base>
+
+<style>
+  .list {
+    padding-block: 3rem var(--section);
+  }
+</style>

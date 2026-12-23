@@ -1,0 +1,66 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import { formatDate, otherLang, postPath, route, t } from '@/i18n';
+import { hasTranslation, type Post } from '@/utils/posts';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const { lang, slug, entry } = post;
+const { Content } = await render(entry);
+const translated = await hasTranslation(post);
+const alternate = translated ? postPath(slug, otherLang(lang)) : route('blog', otherLang(lang));
+---
+
+<Base
+  lang={lang}
+  title={entry.data.title}
+  description={entry.data.description}
+  current="blog"
+  alternate={alternate}
+  article
+>
+  <article class="wrap article">
+    <p class="mono"><a href={route('blog', lang)}>← {t(lang, 'blog.back')}</a></p>
+    <header class="article__head stack-m">
+      <h1 class="title-xl">{entry.data.title}</h1>
+      <p class="lead muted">{entry.data.description}</p>
+      <p class="mono muted">
+        <time datetime={entry.data.date.toISOString()}>{formatDate(entry.data.date, lang)}</time>
+        {' · '}{t(lang, 'blog.by')}{' '}{entry.data.author}
+      </p>
+      {
+        entry.data.tags.length > 0 && (
+          <ul class="tags" role="list">
+            {entry.data.tags.map((tag) => (
+              <li class="tag">{tag}</li>
+            ))}
+          </ul>
+        )
+      }
+    </header>
+    <div class="dither-rule" aria-hidden="true"></div>
+    <div class="prose">
+      <Content />
+    </div>
+    {!translated && <p class="mono muted">{t(lang, 'blog.untranslated')}</p>}
+  </article>
+</Base>
+
+<style>
+  .article {
+    padding-block: 2rem var(--section);
+  }
+
+  .article > * + * {
+    margin-top: 2.5rem;
+  }
+
+  .article__head {
+    max-width: 60rem;
+    padding-top: 1rem;
+  }
+</style>
