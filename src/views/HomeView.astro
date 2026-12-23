@@ -1,5 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
+import cafeArt from '@/assets/banners/cafe-exterior.jpg';
+import foundersArt from '@/assets/banners/founders.jpg';
+import foundersNatalArt from '@/assets/banners/founders-natal.jpg';
 import DitherCanvas from '@/components/DitherCanvas.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import PostList from '@/components/PostList.astro';
@@ -27,8 +31,16 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
     <div class="wrap hero__text">
       <h1 class="hero__title">{site.name} Community</h1>
     </div>
-    <div class="hero__scene">
-      <DitherCanvas variant="cafe" seed={3} pixel={4} />
+    <div class="hero__scene art-frame">
+      <Image
+        class="art"
+        src={cafeArt}
+        alt={t(lang, 'art.cafe')}
+        widths={[640, 1024, 1600, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
     </div>
   </section>
 
@@ -81,6 +93,27 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
       <p class="kicker">{t(lang, 'home.team.kicker')}</p>
       <h2 class="title-l">{t(lang, 'home.team.title')}</h2>
     </div>
+    <figure class="team__art art-frame art-frame--reveal" data-team-art>
+      <Image
+        class="art"
+        src={foundersArt}
+        alt={t(lang, 'art.founders')}
+        widths={[640, 1024, 1600]}
+        sizes="(min-width: 82rem) 78rem, 100vw"
+        loading="lazy"
+        data-season="default"
+      />
+      <Image
+        class="art"
+        src={foundersNatalArt}
+        alt={t(lang, 'art.founders')}
+        widths={[640, 1024, 1600]}
+        sizes="(min-width: 82rem) 78rem, 100vw"
+        loading="lazy"
+        data-season="natal"
+        hidden
+      />
+    </figure>
     <ul class="team" role="list">
       {
         team.map((member) => (
@@ -99,7 +132,7 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
   </section>
 
   <section class="join">
-    <div class="join__dither"><DitherCanvas variant="drift" seed={11} pixel={4} /></div>
+    <div class="join__dither"><DitherCanvas variant="cafe" seed={11} pixel={4} /></div>
     <div class="wrap join__text stack-m">
       <h2 class="title-xl">{t(lang, 'home.join.title')}</h2>
       <p class="lead">{t(lang, 'home.join.body')}</p>
@@ -110,6 +143,17 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
     </div>
   </section>
 </Base>
+
+<script>
+  // Em dezembro a equipa veste-se a rigor.
+  if (new Date().getMonth() === 11) {
+    document.querySelectorAll<HTMLElement>('[data-team-art]').forEach((frame) => {
+      frame.querySelectorAll<HTMLImageElement>('img[data-season]').forEach((img) => {
+        img.hidden = img.dataset['season'] !== 'natal';
+      });
+    });
+  }
+</script>
 
 <style>
   .hero {
@@ -133,9 +177,25 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
     position: relative;
   }
 
-  .hero__scene :global(canvas) {
+  .hero__scene :global(img) {
     position: absolute;
     inset: 0;
+    object-position: 28% 50%;
+  }
+
+  /* Em ecrãs estreitos a ilustração mantém proporção, para caber a cena toda. */
+  @media (max-width: 44rem) {
+    .hero {
+      min-height: 0;
+    }
+    .hero__scene {
+      flex: none;
+      min-height: 0;
+      aspect-ratio: 4 / 3;
+    }
+    .hero__scene :global(img) {
+      object-position: 18% 50%;
+    }
   }
 
   .moved {
@@ -223,6 +283,19 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
     padding-block: clamp(1.75rem, 3vw, 2.75rem);
   }
 
+  .team__art {
+    aspect-ratio: 2 / 1;
+    border: 1px solid var(--line);
+  }
+
+  .team__art :global(img) {
+    object-position: 50% 38%;
+  }
+
+  .team__art :global(img[hidden]) {
+    display: none;
+  }
+
   .team {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
@@ -272,15 +345,24 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
 
   .join__dither {
     position: absolute;
-    inset: 0;
-    opacity: 0.5;
-    -webkit-mask-image: linear-gradient(to right, transparent 25%, #000 85%);
-    mask-image: linear-gradient(to right, transparent 25%, #000 85%);
+    inset: 0 0 0 58%;
+    opacity: 0.7;
+  }
+
+  @media (max-width: 56rem) {
+    .join__dither {
+      inset: 0;
+      opacity: 0.18;
+    }
   }
 
   .join__text {
     position: relative;
     padding-block: var(--section);
+  }
+
+  .join__text :global(.lead) {
+    max-width: 42ch;
   }
 
   .join__actions {

@@ -10,6 +10,8 @@ const pt = {
   'nav.switchLabel': 'Read this page in English',
 
   'home.title': "Dev's Café — comunidade de desenvolvedores",
+  'art.cafe': "Ilustração da esplanada do Dev's Café à noite: uma pessoa programa num portátil, com um café ao lado, por baixo do letreiro iluminado.",
+  'art.founders': "Ilustração da equipa do Dev's Café como baristas atrás do balcão, a preparar e servir café.",
   'home.intro.kicker': 'Bem-vindo',
   'home.intro.title': 'Um café para quem programa.',
   'home.intro.body':
@@ -102,6 +104,8 @@ const en: Readonly<Record<UiKey, string>> = {
   'nav.switchLabel': 'Ler esta página em português',
 
   'home.title': "Dev's Café — developer community",
+  'art.cafe': "Illustration of the Dev's Café terrace at night: someone coding on a laptop with a coffee beside them, under the glowing sign.",
+  'art.founders': "Illustration of the Dev's Café team as baristas behind the counter, making and serving coffee.",
   'home.intro.kicker': 'Welcome',
   'home.intro.title': 'A café for people who code.',
   'home.intro.body':
