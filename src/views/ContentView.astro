@@ -24,7 +24,7 @@ const sections = [
             <span class="mono muted">
               {section.count} {section.unit}
             </span>
-            <span class="section-row__title">{t(lang, `${section.key}.title`)}</span>
+            <span class="section-row__title display">{t(lang, `${section.key}.title`)}</span>
             <span class="section-row__text muted">{t(lang, `${section.key}.lead`)}</span>
             <span class="section-row__arrow" aria-hidden="true">
               →
@@ -75,7 +75,6 @@ const sections = [
 
   .section-row__title {
     font-size: var(--step-3);
-    font-weight: 500;
     line-height: 1;
     letter-spacing: -0.03em;
   }
