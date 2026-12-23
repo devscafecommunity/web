@@ -1,0 +1,14 @@
+---
+interface Props {
+  /** Maiúsculas iniciais ("Dev's Café") em vez de minúsculas. */
+  capitalized?: boolean;
+}
+
+const { capitalized = false } = Astro.props;
+---
+
+<span class="brand"
+  ><span class="brand__dev">{capitalized ? "Dev's" : "dev's"}</span>{' '}<span class="brand__cafe"
+    >{capitalized ? 'Café' : 'café'}</span
+  ></span
+>

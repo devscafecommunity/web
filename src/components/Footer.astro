@@ -1,5 +1,6 @@
 ---
 import { route, t, type Lang } from '@/i18n';
+import Brand from '@/components/Brand.astro';
 import { site } from '@/data/site';
 
 interface Props {
@@ -14,7 +15,7 @@ const year = new Date().getFullYear();
   <div class="dither-rule" aria-hidden="true"></div>
   <div class="wrap footer__inner">
     <div class="stack-s footer__brand">
-      <p class="footer__name">{site.name.toLowerCase()}</p>
+      <p class="footer__name"><Brand /></p>
       <p class="muted">{t(lang, 'footer.tagline')}</p>
     </div>
     <nav aria-label={t(lang, 'footer.site')}>
@@ -68,8 +69,6 @@ const year = new Date().getFullYear();
 
   .footer__name {
     font-size: var(--step-2);
-    font-weight: 500;
-    letter-spacing: -0.03em;
     line-height: 1.1;
   }
 

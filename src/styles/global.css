@@ -1,5 +1,7 @@
 @import '@fontsource-variable/schibsted-grotesk';
 @import '@fontsource/departure-mono';
+@import '@fontsource-variable/fraunces/full.css';
+@import '@fontsource-variable/fraunces/full-italic.css';
 
 :root {
   /* Preto quente e branco quebrado: contraste alto sem o brilho do #000/#fff. */
@@ -11,6 +13,9 @@
   --dither-ink: #dcd8cf;
 
   --font-sans: 'Schibsted Grotesk Variable', 'Helvetica Neue', Arial, sans-serif;
+  /* Serifa quente para os títulos (o café), mono em píxeis para os rótulos (o dev). */
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', Georgia, serif;
+  --display-axes: 'SOFT' 100, 'WONK' 1;
   --font-mono: 'Departure Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
   --step--1: clamp(0.8rem, 0.77rem + 0.12vw, 0.875rem);
@@ -72,10 +77,14 @@ figure {
 
 h1,
 h2,
-h3 {
-  font-weight: 500;
+h3,
+.display {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-optical-sizing: auto;
+  font-weight: 400;
   line-height: 1.05;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
@@ -367,6 +376,26 @@ a:hover {
 
 .row__summary {
   max-width: 52ch;
+}
+
+/* Marca: "dev's" em píxeis, "café" em serifa itálica. */
+.brand {
+  white-space: nowrap;
+}
+
+.brand__dev {
+  font-family: var(--font-mono);
+  font-size: 0.74em;
+  letter-spacing: -0.09em;
+  font-weight: 400;
+}
+
+.brand__cafe {
+  font-family: var(--font-display);
+  font-variation-settings: var(--display-axes);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
 
 .visually-hidden {

@@ -4,6 +4,7 @@ import Base from '@/layouts/Base.astro';
 import foundersArt from '@/assets/banners/founders.jpg';
 import foundersNatalArt from '@/assets/banners/founders-natal.jpg';
 import DitherCanvas from '@/components/DitherCanvas.astro';
+import Brand from '@/components/Brand.astro';
 import StudioBand from '@/components/StudioBand.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import PostList from '@/components/PostList.astro';
@@ -29,7 +30,7 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
 <Base lang={lang} title={t(lang, 'home.title')} current="home" alternate={route('home', otherLang(lang))}>
   <section class="hero">
     <div class="wrap hero__text">
-      <h1 class="hero__title">{site.name} Community</h1>
+      <h1 class="hero__title"><Brand capitalized /> Community</h1>
     </div>
     <div class="hero__scene">
       <DitherCanvas variant="cafe" seed={3} pixel={4} />
@@ -48,7 +49,7 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
           <li>
             <a class="dest__row" href={route(item.key, lang)}>
               <span class="mono muted">0{index + 1}</span>
-              <span class="dest__label">{item.label}</span>
+              <span class="dest__label display">{item.label}</span>
               <span class="dest__text muted">{item.text}</span>
               <span class="dest__arrow" aria-hidden="true">
                 →
@@ -162,7 +163,6 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
 
   .hero__title {
     font-size: var(--step-4);
-    letter-spacing: -0.035em;
   }
 
   .hero__scene {
@@ -227,7 +227,6 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
 
   .dest__label {
     font-size: var(--step-3);
-    font-weight: 500;
     line-height: 1;
     letter-spacing: -0.03em;
   }
