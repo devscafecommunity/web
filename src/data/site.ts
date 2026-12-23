@@ -20,9 +20,9 @@ export interface TeamMember {
 
 export const team: readonly TeamMember[] = [
   { name: 'Pedro Kaleb', handle: 'LyeZinho', role: { pt: 'Fundador · backend e compiladores', en: 'Founder · backend and compilers' } },
+  { name: 'Luander De Faria', handle: 'LuanderFarias', role: { pt: 'CEO', en: 'CEO' } },
   { name: 'Thiago Santos', handle: 'ThiagoSantosOFC', role: { pt: 'Design e engenharia', en: 'Design and engineering' } },
   { name: 'Octavio Ietsugu', handle: 'octavio-oi', role: { pt: 'Full-stack', en: 'Full-stack' } },
-  { name: 'Luander De Faria', handle: 'LuanderFarias', role: { pt: 'Core team', en: 'Core team' } },
   { name: 'Yulu Gu', handle: 'yulo-sudo22', role: { pt: 'IA e machine learning', en: 'AI and machine learning' } },
   { name: 'Matheus Evangelista', handle: 'Tardis2001', role: { pt: 'Jogos e sistemas', en: 'Games and systems' } },
   { name: 'Matheus Garcias', handle: '0xdeadbad', role: { pt: 'Redes e segurança', en: 'Networking and security' } },
