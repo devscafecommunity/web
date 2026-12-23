@@ -10,8 +10,12 @@ const pt = {
   'nav.switchLabel': 'Read this page in English',
 
   'home.title': "Dev's Café — comunidade de desenvolvedores",
-  'art.cafe': "Ilustração da esplanada do Dev's Café à noite: uma pessoa programa num portátil, com um café ao lado, por baixo do letreiro iluminado.",
   'art.founders': "Ilustração da equipa do Dev's Café como baristas atrás do balcão, a preparar e servir café.",
+  'studio.kicker': 'Estúdio de jogos',
+  'studio.tagline': 'Fazemos as ferramentas que fazem jogos.',
+  'studio.body':
+    'O Cappello Studio é o estúdio de jogos da comunidade. Constrói a Caffeine Engine e o Doppio, o editor onde cenas, materiais, terreno, água e vegetação ganham forma. Tudo open source.',
+  'studio.visit': 'Visitar o estúdio',
   'home.intro.kicker': 'Bem-vindo',
   'home.intro.title': 'Um café para quem programa.',
   'home.intro.body':
@@ -104,8 +108,12 @@ const en: Readonly<Record<UiKey, string>> = {
   'nav.switchLabel': 'Ler esta página em português',
 
   'home.title': "Dev's Café — developer community",
-  'art.cafe': "Illustration of the Dev's Café terrace at night: someone coding on a laptop with a coffee beside them, under the glowing sign.",
   'art.founders': "Illustration of the Dev's Café team as baristas behind the counter, making and serving coffee.",
+  'studio.kicker': 'Game studio',
+  'studio.tagline': 'We make the tools that make games.',
+  'studio.body':
+    'Cappello Studio is the game studio of the community. It builds the Caffeine Engine and Doppio, the editor where scenes, materials, terrain, water and vegetation take shape. Everything is open source.',
+  'studio.visit': 'Visit the studio',
   'home.intro.kicker': 'Welcome',
   'home.intro.title': 'A café for people who code.',
   'home.intro.body':

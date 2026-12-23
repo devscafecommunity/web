@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
-import spaceArt from '@/assets/banners/space.jpg';
+import DitherCanvas from '@/components/DitherCanvas.astro';
+import StudioBand from '@/components/StudioBand.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import { otherLang, route, t, type Lang } from '@/i18n';
 import type { UiKey } from '@/i18n/ui';
@@ -25,9 +25,7 @@ const label = (category: Category): string => t(lang, `category.${category}` as 
   alternate={route('projects', otherLang(lang))}
 >
   <header class="page-head">
-    <div class="page-head__dither page-head__art">
-      <Image class="art" src={spaceArt} alt="" widths={[640, 1024, 1600]} sizes="(min-width: 52rem) 45vw, 100vw" loading="eager" />
-    </div>
+    <div class="page-head__dither"><DitherCanvas variant="drift" seed={5} /></div>
     <div class="wrap page-head__text stack-m">
       <h1 class="title-xl">{t(lang, 'projects.title')}</h1>
       <p class="lead">{t(lang, 'projects.lead')}</p>
@@ -35,6 +33,7 @@ const label = (category: Category): string => t(lang, `category.${category}` as 
   </header>
 
   <section class="wrap showcase">
+    <div class="studio-slot"><StudioBand lang={lang} /></div>
     <div class="filters" role="group" aria-label={t(lang, 'projects.filter')} data-filters hidden>
       <button type="button" class="filter" data-filter="all" aria-pressed="true">
         {t(lang, 'projects.all')} <span class="filter__count">{projects.length}</span>
@@ -97,14 +96,8 @@ const label = (category: Category): string => t(lang, `category.${category}` as 
 </script>
 
 <style>
-  @media (min-width: 52rem) {
-    .page-head__art {
-      opacity: 0.8;
-    }
-  }
-
-  .page-head__art :global(img) {
-    object-position: 70% 40%;
+  .studio-slot {
+    margin-bottom: 2.5rem;
   }
 
   .showcase {

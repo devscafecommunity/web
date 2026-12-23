@@ -49,7 +49,10 @@ export const projects: readonly Project[] = [
       en: 'A C++20 game engine on SDL3 GPU with an ECS core, Lua and Dryad scripting, and Doppio, a native editor with generators for materials, terrain and water.',
     },
     stack: ['C++20', 'SDL3', 'Rust', 'Lua'],
-    links: [{ label: docs, href: 'https://caffeine.devscafe.org/' }],
+    links: [
+      { label: docs, href: 'https://caffeine.devscafe.org/' },
+      { label: { pt: 'Cappello Studio', en: 'Cappello Studio' }, href: 'https://capellostudio.devscafe.org/' },
+    ],
   },
   {
     repo: 'dryadlang/source',
