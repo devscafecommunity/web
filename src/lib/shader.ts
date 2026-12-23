@@ -13,6 +13,7 @@ precision highp float;
 uniform vec2 uRes;
 uniform float uTime;
 uniform vec2 uMouse;
+uniform vec2 uWind;
 uniform vec3 uInk;
 uniform float uVariant;
 uniform float uSeed;
@@ -58,36 +59,42 @@ float bayer8(vec2 a) { return bayer4(0.5 * a) * 0.25 + bayer2(a); }
 float cafe(vec2 uv, float aspect) {
   vec2 p = vec2((uv.x - 0.5) * aspect, uv.y);
   vec2 m = vec2((uMouse.x - 0.5) * aspect, uMouse.y);
-  float table = 0.2;
-  float y0 = 0.235;
-  float y1 = 0.6;
+  float table = 0.31;
+  float y0 = 0.225;
+  float y1 = 0.61;
 
   // Luzes do café ao fundo.
   float lum = 0.0;
   for (int i = 0; i < 7; i++) {
     float fi = float(i);
-    vec2 c = vec2((hash(vec2(fi, 1.7)) - 0.5) * aspect * 1.05, 0.5 + hash(vec2(fi, 9.1)) * 0.42);
+    vec2 c = vec2((hash(vec2(fi, 1.7)) - 0.5) * aspect * 1.05, 0.52 + hash(vec2(fi, 9.1)) * 0.4);
     float r = 0.035 + hash(vec2(fi, 4.3)) * 0.05;
     float pulse = 0.8 + 0.2 * sin(uTime * 0.5 + fi * 2.1);
     lum = max(lum, (0.1 + 0.12 * hash(vec2(fi, 6.6))) * pulse * (1.0 - smoothstep(r * 0.7, r, length(p - c))));
   }
-  vec2 gp = (p - vec2(0.0, 0.5)) * vec2(0.8, 1.5);
-  float glow = 0.07 * exp(-dot(gp, gp) * 3.0);
-  lum += glow;
+  vec2 gp = (p - vec2(0.0, 0.52)) * vec2(0.8, 1.5);
+  lum += 0.07 * exp(-dot(gp, gp) * 3.0);
 
-  // Balcão.
+  // Tampo do balcão, visto ligeiramente de cima.
   if (p.y < table) {
     float d = (table - p.y) / table;
-    lum = 0.1 + 0.34 * exp(-p.x * p.x * 1.2) * (1.0 - d * 0.55);
-    lum += (noise(vec2(p.x * 3.0, p.y * 90.0)) - 0.5) * 0.07;
-    float sh = length((p - vec2(0.07, table - 0.045)) / vec2(0.42, 0.04));
-    lum *= 0.25 + 0.75 * smoothstep(0.7, 1.15, sh);
+    lum = 0.07 + 0.15 * exp(-p.x * p.x * 1.1) * (1.0 - d * 0.5);
+    lum += (noise(vec2(p.x * 3.0, p.y * 70.0)) - 0.5) * 0.05;
+    // Sombra do pires e da chávena, caída para a direita.
+    float sh = length((p - vec2(0.07, 0.165)) / vec2(0.44, 0.078));
+    lum *= 0.1 + 0.9 * smoothstep(0.75, 1.1, sh);
   }
-  lum = max(lum, 0.45 * (1.0 - smoothstep(0.0, 0.005, abs(p.y - table))));
+  lum = max(lum, 0.5 * (1.0 - smoothstep(0.0, 0.005, abs(p.y - table))));
 
-  // Pires.
-  float saucer = length((p - vec2(0.0, 0.228)) / vec2(0.34, 0.046));
-  if (saucer < 1.0) lum = 0.5 + 0.35 * (1.0 - saucer) - 0.2 * smoothstep(-0.1, 0.3, p.x);
+  // Pires: a espessura da borda primeiro, depois o prato e a cova central.
+  float edge = length((p - vec2(0.0, 0.178)) / vec2(0.36, 0.064));
+  if (edge < 1.0) lum = 0.3;
+  float saucer = length((p - vec2(0.0, 0.192)) / vec2(0.36, 0.064));
+  if (saucer < 1.0) {
+    lum = 0.66 - 0.18 * smoothstep(-0.15, 0.3, p.x);
+    float well = length((p - vec2(0.0, 0.196)) / vec2(0.2, 0.034));
+    lum -= 0.2 * (1.0 - smoothstep(0.9, 1.15, well));
+  }
 
   // Asa.
   vec2 q = (p - vec2(0.2, 0.44)) / vec2(1.0, 1.2);
@@ -96,7 +103,7 @@ float cafe(vec2 uv, float aspect) {
   // Corpo da chávena, iluminado de lado; a luz acompanha o ponteiro.
   float t = clamp((p.y - y0) / (y1 - y0), 0.0, 1.0);
   float hw = mix(0.11, 0.185, pow(t, 0.55));
-  float bottom = length((p - vec2(0.0, y0)) / vec2(0.11, 0.022));
+  float bottom = length((p - vec2(0.0, y0)) / vec2(0.11, 0.024));
   if ((p.y >= y0 && p.y <= y1 && abs(p.x) < hw) || bottom < 1.0) {
     float sx = clamp(p.x / hw, -1.0, 1.0);
     float lx = clamp(-0.45 + m.x * 1.4, -0.9, 0.9);
@@ -115,19 +122,27 @@ float cafe(vec2 uv, float aspect) {
     }
   }
 
-  // Vapor.
-  if (p.y > y1 - 0.01 && rim > 0.84) {
-    float h = p.y - y1;
-    float x = p.x + sin(h * 11.0 - uTime * 0.9) * 0.035 * smoothstep(0.0, 0.2, h);
-    x += (fbm(vec2(p.x * 3.0, h * 3.0 - uTime * 0.2)) - 0.5) * 0.3 * h;
-    float env = exp(-x * x / (0.004 + 0.05 * h));
-    float n = fbm(vec2(x * 7.0, h * 5.0 - uTime * 0.4));
-    float steam = env * smoothstep(0.36, 0.56, n) * smoothstep(0.0, 0.03, h) * (1.0 - smoothstep(0.2, 0.39, h));
-    lum = max(lum, steam * 0.9);
+  // Vapor: nasce na superfície do café, estreito, e abre ao subir.
+  // O ponteiro abre um buraco no vapor e o movimento sopra-o para o lado.
+  float s = p.y - (y1 - 0.022);
+  if (s > 0.0 && (rim < 0.84 || p.y > y1)) {
+    vec2 dm = p - m;
+    float md = dot(dm, dm);
+    float x = p.x - uWind.x * s * 1.6;
+    x -= dm.x / (sqrt(md) + 0.04) * 0.07 * exp(-md * 22.0);
+    x += sin(s * 10.0 - uTime * 0.9) * 0.03 * smoothstep(0.03, 0.25, s);
+    x += (fbm(vec2(p.x * 3.0, s * 3.0 - uTime * 0.2)) - 0.5) * 0.3 * s;
+    float w = 0.05 + 0.34 * s;
+    float env = exp(-x * x / (w * w));
+    float n = fbm(vec2(x * 7.0, s * 5.5 - uTime * 0.45));
+    float steam = env * smoothstep(0.33, 0.53, n + 0.2 * (1.0 - smoothstep(0.0, 0.12, s)));
+    steam *= smoothstep(0.0, 0.008, s) * (1.0 - smoothstep(0.15, 0.33, s));
+    steam *= 1.0 - 0.92 * exp(-md * 110.0);
+    lum = max(lum, steam * 0.88);
   }
 
-  vec2 dm = p - m;
-  lum += 0.07 * exp(-dot(dm, dm) * 7.0) * step(0.02, lum);
+  vec2 dl = p - m;
+  lum += 0.07 * exp(-dot(dl, dl) * 7.0) * step(0.02, lum);
   return lum * (1.0 - smoothstep(0.9, 1.0, uv.y));
 }
 

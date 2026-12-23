@@ -21,7 +21,7 @@ const { posts, lang } = Astro.props;
             <time class="mono muted" datetime={post.entry.data.date.toISOString()}>
               {formatDate(post.entry.data.date, lang)}
             </time>
-            <span class="post__title">{post.entry.data.title}</span>
+            <span class="post__title display">{post.entry.data.title}</span>
             <span class="post__desc muted">{post.entry.data.description}</span>
           </a>
         </li>
@@ -50,7 +50,6 @@ const { posts, lang } = Astro.props;
 
   .post__title {
     font-size: var(--step-2);
-    font-weight: 500;
     line-height: 1.1;
     letter-spacing: -0.025em;
     text-decoration: underline;

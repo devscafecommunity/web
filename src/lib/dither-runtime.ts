@@ -56,6 +56,7 @@ export function mountDither(canvas: HTMLCanvasElement): void {
   const uTime = uniform('uTime');
   const uMouse = uniform('uMouse');
   const uInk = uniform('uInk');
+  const uWind = uniform('uWind');
 
   gl.uniform1f(uniform('uVariant'), variantIndex(canvas.dataset['variant']));
   gl.uniform1f(uniform('uSeed'), Number(canvas.dataset['seed'] ?? '0') || 0);
@@ -63,6 +64,8 @@ export function mountDither(canvas: HTMLCanvasElement): void {
   const pixelSize = Number(canvas.dataset['pixel'] ?? '4') || 4;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const mouse = { x: 0.5, y: 0.45, targetX: 0.5, targetY: 0.45 };
+  // Vento criado pelo movimento do ponteiro; decai sozinho.
+  const wind = { x: 0, y: 0 };
   let visible = false;
   let frame = 0;
   let last = 0;
@@ -86,7 +89,10 @@ export function mountDither(canvas: HTMLCanvasElement): void {
     mouse.x += (mouse.targetX - mouse.x) * 0.06;
     mouse.y += (mouse.targetY - mouse.y) * 0.06;
     gl.uniform1f(uTime, seconds);
+    wind.x *= 0.95;
+    wind.y *= 0.95;
     gl.uniform2f(uMouse, mouse.x, mouse.y);
+    gl.uniform2f(uWind, wind.x, wind.y);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -128,8 +134,15 @@ export function mountDither(canvas: HTMLCanvasElement): void {
     (event) => {
       const rect = canvas.getBoundingClientRect();
       if (rect.width === 0 || rect.height === 0) return;
-      mouse.targetX = (event.clientX - rect.left) / rect.width;
-      mouse.targetY = 1 - (event.clientY - rect.top) / rect.height;
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = 1 - (event.clientY - rect.top) / rect.height;
+      const inside = x >= 0 && x <= 1 && y >= 0 && y <= 1;
+      if (inside) {
+        wind.x = Math.max(-0.3, Math.min(0.3, wind.x + (x - mouse.targetX) * 1.5));
+        wind.y = Math.max(-0.3, Math.min(0.3, wind.y + (y - mouse.targetY) * 1.5));
+      }
+      mouse.targetX = x;
+      mouse.targetY = y;
     },
     { passive: true },
   );

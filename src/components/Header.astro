@@ -1,6 +1,6 @@
 ---
 import { otherLang, route, t, type Lang, type RouteKey } from '@/i18n';
-import { site } from '@/data/site';
+import Brand from '@/components/Brand.astro';
 
 interface Props {
   lang: Lang;
@@ -20,7 +20,7 @@ const links: { key: RouteKey; label: string }[] = [
 <header class="header">
   <div class="wrap header__inner">
     <a class="wordmark" href={route('home', lang)} aria-current={current === 'home' ? 'page' : undefined}>
-      {site.name.toLowerCase()}
+      <Brand />
     </a>
     <nav aria-label={t(lang, 'nav.main')}>
       <ul class="nav" role="list">
@@ -64,8 +64,6 @@ const links: { key: RouteKey; label: string }[] = [
 
   .wordmark {
     font-size: var(--step-2);
-    font-weight: 500;
-    letter-spacing: -0.03em;
     text-decoration: none;
     line-height: 1.1;
   }
