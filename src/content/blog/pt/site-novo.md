@@ -10,7 +10,7 @@ O Dev's Café tem um site novo. A conversa continua no Discord; aqui fica o que 
 
 ## O que já podes ver
 
-- **[Biblioteca](/biblioteca/)**: os livros, artigos e cursos que a comunidade escreve e publica no GitHub. Cada entrada aponta para o código-fonte, por isso podes ler, corrigir ou traduzir.
+- **[Conteúdos](/conteudos/)**: os livros, artigos e cursos que a comunidade escreve e publica no GitHub. Cada entrada aponta para o código-fonte, por isso podes ler, corrigir ou traduzir.
 - **[Projetos](/projetos/)**: o que estamos a construir, do motor de jogos Caffeine às ferramentas mais pequenas, com filtro por categoria. Inclui a Dryad, a linguagem afiliada que o Caffeine usa para scripting.
 - **Blog**: é aqui que vamos publicar as atualizações do site e da comunidade. Há um [feed RSS](/rss.xml) para quem preferir.
 

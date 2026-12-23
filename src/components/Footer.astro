@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
       <p class="kicker">{t(lang, 'footer.site')}</p>
       <ul role="list">
         <li><a href={route('projects', lang)}>{t(lang, 'nav.projects')}</a></li>
-        <li><a href={route('library', lang)}>{t(lang, 'nav.library')}</a></li>
+        <li><a href={route('content', lang)}>{t(lang, 'nav.content')}</a></li>
         <li><a href={route('blog', lang)}>{t(lang, 'nav.blog')}</a></li>
         <li><a href={lang === 'pt' ? '/rss.xml' : '/en/rss.xml'}>RSS</a></li>
       </ul>

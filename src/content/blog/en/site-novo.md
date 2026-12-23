@@ -10,7 +10,7 @@ Dev's Café has a new site. The conversation stays on Discord; this is where we 
 
 ## What you can see today
 
-- **[Library](/en/library/)**: the books, papers and courses the community writes and publishes on GitHub. Every entry links to its source, so you can read it, fix it or translate it. Most of it is written in Portuguese.
+- **[Content](/en/content/)**: the books, papers and courses the community writes and publishes on GitHub. Every entry links to its source, so you can read it, fix it or translate it. Most of it is written in Portuguese.
 - **[Projects](/en/projects/)**: what we are building, from the Caffeine game engine to the smaller tools, with a category filter. It includes Dryad, the affiliated language Caffeine uses for scripting.
 - **Blog**: this is where we will post updates about the site and the community. There is an [RSS feed](/en/rss.xml) if you prefer.
 

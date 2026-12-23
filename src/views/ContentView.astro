@@ -1,0 +1,114 @@
+---
+import ContentShell from '@/components/ContentShell.astro';
+import { route, t, type Lang } from '@/i18n';
+import { books, guides, papers } from '@/data/library';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const sections = [
+  { key: 'library', count: books.length, unit: t(lang, 'content.count.library') },
+  { key: 'papers', count: papers.length, unit: t(lang, 'content.count.papers') },
+  { key: 'courses', count: guides.length, unit: t(lang, 'content.count.courses') },
+] as const;
+---
+
+<ContentShell lang={lang} section="content">
+  <ol class="sections" role="list">
+    {
+      sections.map((section) => (
+        <li>
+          <a class="section-row" href={route(section.key, lang)}>
+            <span class="mono muted">
+              {section.count} {section.unit}
+            </span>
+            <span class="section-row__title">{t(lang, `${section.key}.title`)}</span>
+            <span class="section-row__text muted">{t(lang, `${section.key}.lead`)}</span>
+            <span class="section-row__arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</ContentShell>
+
+<style>
+  .sections {
+    border-top: 1px solid var(--line);
+  }
+
+  .section-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 11rem 1fr auto;
+    align-items: baseline;
+    gap: 0.3rem 1.5rem;
+    padding: 2rem 0.25rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .section-row::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--dither-25);
+    image-rendering: pixelated;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent 60%);
+    mask-image: linear-gradient(to left, #000, transparent 60%);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .section-row:hover::before,
+  .section-row:focus-visible::before {
+    opacity: 0.3;
+  }
+
+  .section-row > * {
+    position: relative;
+  }
+
+  .section-row__title {
+    font-size: var(--step-3);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  .section-row__text {
+    grid-column: 2;
+    max-width: 52ch;
+  }
+
+  .section-row__arrow {
+    grid-row: 1;
+    grid-column: 3;
+    font-size: var(--step-2);
+    transition: transform 180ms ease;
+  }
+
+  .section-row:hover .section-row__arrow {
+    transform: translateX(0.3rem);
+  }
+
+  @media (max-width: 40rem) {
+    .section-row {
+      grid-template-columns: 1fr auto;
+    }
+    .section-row > span:first-child {
+      grid-column: 1 / -1;
+    }
+    .section-row__text {
+      grid-column: 1;
+    }
+    .section-row__arrow {
+      grid-row: 2;
+      grid-column: 2;
+    }
+  }
+</style>

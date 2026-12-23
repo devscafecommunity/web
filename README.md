@@ -1,6 +1,6 @@
 # Dev's Café — web
 
-Site da comunidade [Dev's Café](https://devscafe.org): landing page, biblioteca open source, showcase de projetos e blog. Estático, em português e inglês.
+Site da comunidade [Dev's Café](https://devscafe.org): landing page, conteúdos open source (biblioteca, artigos e cursos, com pesquisa), showcase de projetos e blog. Estático, em português e inglês.
 
 ## Começar
 
@@ -26,7 +26,7 @@ pnpm dev        # http://localhost:4321
 |---|---|
 | Publicações do blog | `src/content/blog/pt/*.md` e `src/content/blog/en/*.md` |
 | Projetos | `src/data/projects.ts` |
-| Biblioteca | `src/data/library.ts` |
+| Conteúdos (biblioteca, artigos, cursos) | `src/data/library.ts` |
 | Equipa e ligações (Discord, GitHub) | `src/data/site.ts` |
 | Textos da interface | `src/i18n/ui.ts` |
 | Animações em dithering | `src/lib/shader.ts`, `src/lib/dither-runtime.ts` |

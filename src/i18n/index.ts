@@ -10,7 +10,10 @@ export type Localized = Readonly<Record<Lang, string>>;
 export const ROUTES = {
   home: { pt: '/', en: '/en/' },
   projects: { pt: '/projetos/', en: '/en/projects/' },
-  library: { pt: '/biblioteca/', en: '/en/library/' },
+  content: { pt: '/conteudos/', en: '/en/content/' },
+  library: { pt: '/conteudos/biblioteca/', en: '/en/content/library/' },
+  papers: { pt: '/conteudos/artigos/', en: '/en/content/papers/' },
+  courses: { pt: '/conteudos/cursos/', en: '/en/content/courses/' },
   blog: { pt: '/blog/', en: '/en/blog/' },
 } as const satisfies Record<string, Localized>;
 
