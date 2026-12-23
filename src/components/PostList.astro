@@ -1,0 +1,78 @@
+---
+import { formatDate, postPath, t, type Lang } from '@/i18n';
+import type { Post } from '@/utils/posts';
+
+interface Props {
+  posts: readonly Post[];
+  lang: Lang;
+}
+
+const { posts, lang } = Astro.props;
+---
+
+{
+  posts.length === 0 ? (
+    <p class="muted">{t(lang, 'blog.empty')}</p>
+  ) : (
+    <ol class="posts" role="list">
+      {posts.map((post) => (
+        <li>
+          <a class="post" href={postPath(post.slug, lang)}>
+            <time class="mono muted" datetime={post.entry.data.date.toISOString()}>
+              {formatDate(post.entry.data.date, lang)}
+            </time>
+            <span class="post__title">{post.entry.data.title}</span>
+            <span class="post__desc muted">{post.entry.data.description}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
+<style>
+  .posts {
+    border-top: 1px solid var(--line);
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: 12rem 1fr;
+    gap: 0.4rem 2rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    text-decoration: none;
+  }
+
+  .post time {
+    padding-top: 0.5em;
+  }
+
+  .post__title {
+    font-size: var(--step-2);
+    font-weight: 500;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+    text-underline-offset: 0.16em;
+  }
+
+  .post:hover .post__title {
+    text-decoration-thickness: 0.12em;
+  }
+
+  .post__desc {
+    grid-column: 2;
+    max-width: 60ch;
+  }
+
+  @media (max-width: 44rem) {
+    .post {
+      grid-template-columns: 1fr;
+    }
+    .post__desc {
+      grid-column: 1;
+    }
+  }
+</style>

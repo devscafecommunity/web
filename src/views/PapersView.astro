@@ -1,0 +1,36 @@
+---
+import ContentShell from '@/components/ContentShell.astro';
+import SearchList from '@/components/SearchList.astro';
+import type { Lang } from '@/i18n';
+import { papers } from '@/data/library';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<ContentShell lang={lang} section="papers">
+  <SearchList lang={lang} id="pesquisa-artigos">
+    <ul class="rows" role="list">
+      {
+        papers.map((paper) => (
+          <li class="row" data-search={[paper.title, paper.area, paper.author, paper.year, paper.id].join(' ')}>
+            <p class="mono muted">{paper.id}</p>
+            <div class="stack-s">
+              <h2 class="row__title row__title--long">
+                <a href={paper.href} rel="noopener" lang="pt">
+                  {paper.title}
+                </a>
+              </h2>
+              <p class="mono muted">
+                {paper.area} · {paper.author} · {paper.year}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </SearchList>
+</ContentShell>

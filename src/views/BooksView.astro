@@ -1,0 +1,45 @@
+---
+import ContentShell from '@/components/ContentShell.astro';
+import SearchList from '@/components/SearchList.astro';
+import { pick, t, type Lang } from '@/i18n';
+import { books } from '@/data/library';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<ContentShell lang={lang} section="library">
+  <SearchList lang={lang} id="pesquisa-biblioteca">
+    <ul class="rows" role="list">
+      {
+        books.map((book) => (
+          <li
+            class="row"
+            data-search={[book.title, book.area.pt, book.area.en, ...book.editions.map((e) => e.locale)].join(' ')}
+          >
+            <p class="mono muted">{pick(book.area, lang)}</p>
+            <div class="stack-s">
+              <h2 class="row__title" lang="pt">
+                {book.title} <span class="muted">vol. {book.volume}</span>
+              </h2>
+              <p class="row__links">
+                <span class="visually-hidden">{t(lang, 'library.editions')}:</span>
+                {book.editions.map((edition) => (
+                  <a href={edition.href} rel="noopener">
+                    {edition.locale} ↗
+                  </a>
+                ))}
+              </p>
+            </div>
+            <span class:list={['tag', { 'tag--solid': book.status === 'complete' }]}>
+              {t(lang, book.status === 'complete' ? 'library.status.complete' : 'library.status.wip')}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </SearchList>
+</ContentShell>

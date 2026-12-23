@@ -1,0 +1,93 @@
+---
+import { route, t, type Lang } from '@/i18n';
+import { site } from '@/data/site';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="dither-rule" aria-hidden="true"></div>
+  <div class="wrap footer__inner">
+    <div class="stack-s footer__brand">
+      <p class="footer__name">{site.name.toLowerCase()}</p>
+      <p class="muted">{t(lang, 'footer.tagline')}</p>
+    </div>
+    <nav aria-label={t(lang, 'footer.site')}>
+      <p class="kicker">{t(lang, 'footer.site')}</p>
+      <ul role="list">
+        <li><a href={route('projects', lang)}>{t(lang, 'nav.projects')}</a></li>
+        <li><a href={route('content', lang)}>{t(lang, 'nav.content')}</a></li>
+        <li><a href={route('blog', lang)}>{t(lang, 'nav.blog')}</a></li>
+        <li><a href={lang === 'pt' ? '/rss.xml' : '/en/rss.xml'}>RSS</a></li>
+      </ul>
+    </nav>
+    <nav aria-label={t(lang, 'footer.community')}>
+      <p class="kicker">{t(lang, 'footer.community')}</p>
+      <ul role="list">
+        <li><a href={site.discord} rel="noopener">Discord</a></li>
+        <li><a href={site.github} rel="noopener">GitHub</a></li>
+        <li><a href={site.studio.url} rel="noopener">{site.studio.name}</a></li>
+        <li><a href={site.youtube} rel="noopener">YouTube</a></li>
+        <li><a href={site.twitter} rel="noopener">X / Twitter</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer__legal mono muted">
+    <p>© 2023–{year} {site.name} · {t(lang, 'footer.license')}</p>
+    <p><a href={site.repo} rel="noopener">{t(lang, 'footer.source')}</a></p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+  }
+
+  .footer__inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 2.5rem;
+    padding-block: 3rem;
+  }
+
+  .footer__brand {
+    grid-column: span 2;
+    min-width: 0;
+  }
+
+  @media (max-width: 40rem) {
+    .footer__brand {
+      grid-column: auto;
+    }
+  }
+
+  .footer__name {
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+  }
+
+  .footer ul {
+    margin-top: 0.75rem;
+  }
+
+  .footer li a {
+    display: inline-block;
+    padding-block: 0.35rem;
+  }
+
+  .footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-block: 1.25rem 2rem;
+    border-top: 1px solid var(--line);
+  }
+</style>

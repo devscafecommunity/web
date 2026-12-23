@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devscafe.org/sitemap-index.xml

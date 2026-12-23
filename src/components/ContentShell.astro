@@ -1,0 +1,119 @@
+---
+import Base from '@/layouts/Base.astro';
+import DitherCanvas from '@/components/DitherCanvas.astro';
+import { otherLang, route, t, type Lang } from '@/i18n';
+import { libraryRepos } from '@/data/library';
+
+type Section = 'content' | 'library' | 'papers' | 'courses';
+
+interface Props {
+  lang: Lang;
+  section: Section;
+}
+
+const { lang, section } = Astro.props;
+const tabs: { key: Section; label: string }[] = [
+  { key: 'content', label: t(lang, 'content.overview') },
+  { key: 'library', label: t(lang, 'library.title') },
+  { key: 'papers', label: t(lang, 'papers.title') },
+  { key: 'courses', label: t(lang, 'courses.title') },
+];
+const seeds: Record<Section, number> = { content: 8, library: 14, papers: 23, courses: 31 };
+---
+
+<Base
+  lang={lang}
+  title={t(lang, `${section}.title`)}
+  description={t(lang, `${section}.lead`)}
+  current="content"
+  alternate={route(section, otherLang(lang))}
+>
+  <header class="page-head">
+    <div class="page-head__dither"><DitherCanvas variant="drift" seed={seeds[section]} /></div>
+    <div class="wrap page-head__text stack-m">
+      <h1 class="title-xl">{t(lang, `${section}.title`)}</h1>
+      <p class="lead">{t(lang, `${section}.lead`)}</p>
+    </div>
+  </header>
+
+  <nav class="wrap tabs" aria-label={t(lang, 'content.sections')}>
+    <ul role="list">
+      {
+        tabs.map((tab) => (
+          <li>
+            <a href={route(tab.key, lang)} aria-current={tab.key === section ? 'page' : undefined}>
+              {tab.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="wrap body">
+    <slot />
+  </div>
+
+  <section class="wrap contribute">
+    <div class="contribute__box stack-m">
+      <h2 class="title-m">{t(lang, 'library.contribute.title')}</h2>
+      <p class="lead muted">{t(lang, 'library.contribute.body')}</p>
+      <p class="contribute__links">
+        <a class="button" href={libraryRepos.devbooks} rel="noopener">devbooks ↗</a>
+        <a class="button" href={libraryRepos.devpapers} rel="noopener">devpapers ↗</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .tabs {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tabs ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 3vw, 2.25rem);
+  }
+
+  .tabs a {
+    display: inline-block;
+    padding-block: 1rem;
+    font-size: var(--step-1);
+    letter-spacing: -0.015em;
+    text-decoration: none;
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+
+  .tabs a:hover {
+    color: var(--ink);
+  }
+
+  .tabs a[aria-current='page'] {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .body {
+    padding-block: 2.5rem 0;
+  }
+
+  .contribute {
+    padding-block: var(--section);
+  }
+
+  .contribute__box {
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .contribute__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+</style>

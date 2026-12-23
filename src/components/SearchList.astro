@@ -1,0 +1,115 @@
+---
+import { t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+  /** Identificador único do campo na página. */
+  id: string;
+}
+
+const { lang, id } = Astro.props;
+---
+
+<div class="search" data-search-root>
+  <!-- Sem JavaScript a lista aparece completa; o campo só surge quando funciona. -->
+  <form class="search__bar" role="search" data-search-form hidden>
+    <label class="visually-hidden" for={id}>{t(lang, 'search.label')}</label>
+    <input
+      type="search"
+      id={id}
+      name="q"
+      placeholder={t(lang, 'search.placeholder')}
+      autocomplete="off"
+      spellcheck="false"
+      data-search-input
+    />
+    <p class="mono muted search__count" aria-live="polite" data-search-count data-of={t(lang, 'search.of')}></p>
+  </form>
+  <slot />
+  <div class="search__empty stack-m" data-search-empty hidden>
+    <p class="lead muted">{t(lang, 'search.empty')}</p>
+    <p><button type="button" class="button" data-search-clear>{t(lang, 'search.clear')}</button></p>
+  </div>
+</div>
+
+<script>
+  import { matches } from '@/lib/search';
+
+  document.querySelectorAll<HTMLElement>('[data-search-root]').forEach((root) => {
+    const form = root.querySelector<HTMLFormElement>('[data-search-form]');
+    const input = root.querySelector<HTMLInputElement>('[data-search-input]');
+    const count = root.querySelector<HTMLElement>('[data-search-count]');
+    const empty = root.querySelector<HTMLElement>('[data-search-empty]');
+    const clear = root.querySelector<HTMLButtonElement>('[data-search-clear]');
+    const items = [...root.querySelectorAll<HTMLElement>('[data-search]')];
+    if (!form || !input) return;
+
+    const apply = (): void => {
+      const query = input.value;
+      let shown = 0;
+      for (const item of items) {
+        const match = matches(item.dataset['search'] ?? '', query);
+        item.hidden = !match;
+        if (match) shown++;
+      }
+      if (count) count.textContent = `${shown} ${count.dataset['of'] ?? '/'} ${items.length}`;
+      if (empty) empty.hidden = shown > 0;
+
+      const url = new URL(window.location.href);
+      if (query.trim()) url.searchParams.set('q', query.trim());
+      else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    };
+
+    form.hidden = false;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    input.addEventListener('input', apply);
+    clear?.addEventListener('click', () => {
+      input.value = '';
+      apply();
+      input.focus();
+    });
+
+    input.value = new URL(window.location.href).searchParams.get('q') ?? '';
+    apply();
+  });
+</script>
+
+<style>
+  .search__bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-bottom: 2rem;
+  }
+
+  .search__bar input {
+    flex: 1 1 18rem;
+    min-height: 52px;
+    padding: 0.6em 1em;
+    border: 1px solid var(--muted);
+    background: var(--surface);
+    color: var(--ink);
+    font: inherit;
+    font-size: var(--step-0);
+  }
+
+  .search__bar input::placeholder {
+    color: var(--muted);
+  }
+
+  .search__bar input:focus-visible {
+    border-color: var(--ink);
+    outline-offset: 0;
+  }
+
+  .search__count {
+    flex: none;
+    min-width: 5rem;
+  }
+
+  .search__empty {
+    padding-block: 3rem;
+  }
+</style>
