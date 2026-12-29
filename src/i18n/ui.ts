@@ -19,10 +19,6 @@ const pt = {
   'studio.visit': 'Visitar o estúdio',
   'art.founders.halloween': "Ilustração da equipa do Dev's Café ao balcão, mascarada para o Halloween, entre abóboras, velas e teias de aranha.",
   'art.founders.natal': "Ilustração da equipa do Dev's Café ao balcão, vestida para o Natal.",
-  'art.season': 'Versão da ilustração',
-  'art.season.default': 'Clássica',
-  'art.season.halloween': 'Halloween',
-  'art.season.natal': 'Natal',
   'home.intro.kicker': 'Bem-vindo',
   'home.intro.title': 'Um café para quem programa.',
   'home.intro.body':
@@ -135,10 +131,6 @@ const en: Readonly<Record<UiKey, string>> = {
   'studio.visit': 'Visit the studio',
   'art.founders.halloween': "Illustration of the Dev's Café team behind the counter in Halloween costumes, among pumpkins, candles and cobwebs.",
   'art.founders.natal': "Illustration of the Dev's Café team behind the counter, dressed for Christmas.",
-  'art.season': 'Illustration version',
-  'art.season.default': 'Classic',
-  'art.season.halloween': 'Halloween',
-  'art.season.natal': 'Christmas',
   'home.intro.kicker': 'Welcome',
   'home.intro.title': 'A café for people who code.',
   'home.intro.body':

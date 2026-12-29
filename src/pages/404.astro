@@ -1,7 +1,6 @@
 ---
 import Base from '@/layouts/Base.astro';
-import { Image } from 'astro:assets';
-import halloweenArt from '@/assets/banners/founders-halloween.jpg';
+import DitherCanvas from '@/components/DitherCanvas.astro';
 import { route, t } from '@/i18n';
 ---
 
@@ -17,16 +16,7 @@ import { route, t } from '@/i18n';
         <a class="button" href={route('home', 'en')} lang="en">{t('en', 'notfound.home')}</a>
       </p>
     </div>
-    <div class="lost__scene art-frame">
-      <Image
-        class="art"
-        src={halloweenArt}
-        alt={t('pt', 'art.founders.halloween')}
-        widths={[640, 1024, 1600, 1920]}
-        sizes="100vw"
-        loading="eager"
-      />
-    </div>
+    <div class="lost__scene"><DitherCanvas variant="cafe" seed={21} /></div>
   </section>
 </Base>
 
@@ -53,21 +43,8 @@ import { route, t } from '@/i18n';
     position: relative;
   }
 
-  /* O quadro do menu diz "pedido número 404": fica à vista. */
-  .lost__scene :global(img) {
+  .lost__scene :global(canvas) {
     position: absolute;
     inset: 0;
-    object-position: 50% 0%;
-  }
-
-  @media (max-width: 44rem) {
-    .lost {
-      min-height: 0;
-    }
-    .lost__scene {
-      flex: none;
-      min-height: 0;
-      aspect-ratio: 16 / 9;
-    }
   }
 </style>
