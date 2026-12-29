@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import foundersArt from '@/assets/banners/founders.jpg';
 import foundersNatalArt from '@/assets/banners/founders-natal.jpg';
+import foundersHalloweenArt from '@/assets/banners/founders-halloween.jpg';
 import DitherCanvas from '@/components/DitherCanvas.astro';
 import Brand from '@/components/Brand.astro';
 import StudioBand from '@/components/StudioBand.astro';
@@ -20,6 +21,11 @@ interface Props {
 const { lang } = Astro.props;
 const featured = featuredProjects();
 const posts = (await getPosts(lang)).slice(0, 3);
+const teamArts = [
+  { season: 'default', src: foundersArt, alt: t(lang, 'art.founders'), label: t(lang, 'art.season.default') },
+  { season: 'halloween', src: foundersHalloweenArt, alt: t(lang, 'art.founders.halloween'), label: t(lang, 'art.season.halloween') },
+  { season: 'natal', src: foundersNatalArt, alt: t(lang, 'art.founders.natal'), label: t(lang, 'art.season.natal') },
+] as const;
 const destinations: { key: RouteKey; label: string; text: string }[] = [
   { key: 'content', label: t(lang, 'nav.content'), text: t(lang, 'home.dest.library') },
   { key: 'projects', label: t(lang, 'nav.projects'), text: t(lang, 'home.dest.projects') },
@@ -88,27 +94,33 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
       <p class="kicker">{t(lang, 'home.team.kicker')}</p>
       <h2 class="title-l">{t(lang, 'home.team.title')}</h2>
     </div>
-    <figure class="team__art art-frame art-frame--reveal" data-team-art>
-      <Image
-        class="art"
-        src={foundersArt}
-        alt={t(lang, 'art.founders')}
-        widths={[640, 1024, 1600]}
-        sizes="(min-width: 82rem) 78rem, 100vw"
-        loading="lazy"
-        data-season="default"
-      />
-      <Image
-        class="art"
-        src={foundersNatalArt}
-        alt={t(lang, 'art.founders')}
-        widths={[640, 1024, 1600]}
-        sizes="(min-width: 82rem) 78rem, 100vw"
-        loading="lazy"
-        data-season="natal"
-        hidden
-      />
-    </figure>
+    <div class="team__gallery" data-team-art>
+      <figure class="team__art art-frame art-frame--reveal">
+        {
+          teamArts.map((art) => (
+            <Image
+              class="art"
+              src={art.src}
+              alt={art.alt}
+              widths={[640, 1024, 1600]}
+              sizes="(min-width: 82rem) 78rem, 100vw"
+              loading="lazy"
+              data-season={art.season}
+              hidden={art.season !== 'default'}
+            />
+          ))
+        }
+      </figure>
+      <div class="team__seasons" role="group" aria-label={t(lang, 'art.season')} hidden data-season-buttons>
+        {
+          teamArts.map((art) => (
+            <button type="button" class="season" data-season-button={art.season} aria-pressed={art.season === 'default' ? 'true' : 'false'}>
+              {art.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
     <ul class="team" role="list">
       {
         team.map((member) => (
@@ -140,14 +152,29 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
 </Base>
 
 <script>
-  // Em dezembro a equipa veste-se a rigor.
-  if (new Date().getMonth() === 11) {
-    document.querySelectorAll<HTMLElement>('[data-team-art]').forEach((frame) => {
-      frame.querySelectorAll<HTMLImageElement>('img[data-season]').forEach((img) => {
-        img.hidden = img.dataset['season'] !== 'natal';
+  import { isSeason, seasonFor, type Season } from '@/lib/season';
+
+  // A arte da equipa muda com a época (Halloween em outubro, Natal em
+  // dezembro) e os botões deixam ver as outras versões.
+  document.querySelectorAll<HTMLElement>('[data-team-art]').forEach((gallery) => {
+    const images = [...gallery.querySelectorAll<HTMLImageElement>('img[data-season]')];
+    const buttons = [...gallery.querySelectorAll<HTMLButtonElement>('[data-season-button]')];
+    const show = (season: Season): void => {
+      for (const img of images) img.hidden = img.dataset['season'] !== season;
+      for (const button of buttons) {
+        button.setAttribute('aria-pressed', String(button.dataset['seasonButton'] === season));
+      }
+    };
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const season = button.dataset['seasonButton'];
+        if (isSeason(season)) show(season);
       });
-    });
-  }
+    }
+    const group = gallery.querySelector<HTMLElement>('[data-season-buttons]');
+    if (group) group.hidden = false;
+    show(seasonFor(new Date()));
+  });
 </script>
 
 <style>
@@ -258,6 +285,45 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
   .featured :global(.project) {
     --pad: clamp(1.25rem, 3vw, 2.5rem);
     padding-block: clamp(1.75rem, 3vw, 2.75rem);
+  }
+
+  .team__gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .team__seasons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .season {
+    min-height: 40px;
+    padding: 0.4em 0.9em;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    transition:
+      color 120ms ease,
+      border-color 120ms ease,
+      background-color 120ms ease;
+  }
+
+  .season:hover {
+    color: var(--ink);
+    border-color: var(--muted);
+  }
+
+  .season[aria-pressed='true'] {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
   }
 
   .team__art {
