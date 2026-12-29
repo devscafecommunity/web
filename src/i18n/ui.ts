@@ -17,6 +17,8 @@ const pt = {
   'studio.body':
     'O Cappello Studio é o estúdio de jogos da comunidade. Constrói a Caffeine Engine e o Doppio, o editor onde cenas, materiais, terreno, água e vegetação ganham forma. Tudo open source.',
   'studio.visit': 'Visitar o estúdio',
+  'art.founders.halloween': "Ilustração da equipa do Dev's Café ao balcão, mascarada para o Halloween, entre abóboras, velas e teias de aranha.",
+  'art.founders.natal': "Ilustração da equipa do Dev's Café ao balcão, vestida para o Natal.",
   'home.intro.kicker': 'Bem-vindo',
   'home.intro.title': 'Um café para quem programa.',
   'home.intro.body':
@@ -53,6 +55,7 @@ const pt = {
   'category.engines': 'Jogos e motores',
   'category.tools': 'Ferramentas',
   'category.web': 'Web',
+  'category.apps': 'Apps',
   'category.community': 'Comunidade',
   'category.affiliated': 'Afiliados',
 
@@ -126,6 +129,8 @@ const en: Readonly<Record<UiKey, string>> = {
   'studio.body':
     'Cappello Studio is the game studio of the community. It builds the Caffeine Engine and Doppio, the editor where scenes, materials, terrain, water and vegetation take shape. Everything is open source.',
   'studio.visit': 'Visit the studio',
+  'art.founders.halloween': "Illustration of the Dev's Café team behind the counter in Halloween costumes, among pumpkins, candles and cobwebs.",
+  'art.founders.natal': "Illustration of the Dev's Café team behind the counter, dressed for Christmas.",
   'home.intro.kicker': 'Welcome',
   'home.intro.title': 'A café for people who code.',
   'home.intro.body':
@@ -162,6 +167,7 @@ const en: Readonly<Record<UiKey, string>> = {
   'category.engines': 'Games and engines',
   'category.tools': 'Tools',
   'category.web': 'Web',
+  'category.apps': 'Apps',
   'category.community': 'Community',
   'category.affiliated': 'Affiliated',
 

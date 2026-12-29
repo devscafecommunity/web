@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '@/layouts/Base.astro';
 import foundersArt from '@/assets/banners/founders.jpg';
 import foundersNatalArt from '@/assets/banners/founders-natal.jpg';
+import foundersHalloweenArt from '@/assets/banners/founders-halloween.jpg';
 import DitherCanvas from '@/components/DitherCanvas.astro';
 import Brand from '@/components/Brand.astro';
 import StudioBand from '@/components/StudioBand.astro';
@@ -20,6 +21,11 @@ interface Props {
 const { lang } = Astro.props;
 const featured = featuredProjects();
 const posts = (await getPosts(lang)).slice(0, 3);
+const teamArts = [
+  { season: 'default', src: foundersArt, alt: t(lang, 'art.founders') },
+  { season: 'halloween', src: foundersHalloweenArt, alt: t(lang, 'art.founders.halloween') },
+  { season: 'natal', src: foundersNatalArt, alt: t(lang, 'art.founders.natal') },
+] as const;
 const destinations: { key: RouteKey; label: string; text: string }[] = [
   { key: 'content', label: t(lang, 'nav.content'), text: t(lang, 'home.dest.library') },
   { key: 'projects', label: t(lang, 'nav.projects'), text: t(lang, 'home.dest.projects') },
@@ -88,27 +94,24 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
       <p class="kicker">{t(lang, 'home.team.kicker')}</p>
       <h2 class="title-l">{t(lang, 'home.team.title')}</h2>
     </div>
-    <figure class="team__art art-frame art-frame--reveal" data-team-art>
-      <Image
-        class="art"
-        src={foundersArt}
-        alt={t(lang, 'art.founders')}
-        widths={[640, 1024, 1600]}
-        sizes="(min-width: 82rem) 78rem, 100vw"
-        loading="lazy"
-        data-season="default"
-      />
-      <Image
-        class="art"
-        src={foundersNatalArt}
-        alt={t(lang, 'art.founders')}
-        widths={[640, 1024, 1600]}
-        sizes="(min-width: 82rem) 78rem, 100vw"
-        loading="lazy"
-        data-season="natal"
-        hidden
-      />
-    </figure>
+    <div class="team__gallery" data-team-art>
+      <figure class="team__art art-frame art-frame--reveal">
+        {
+          teamArts.map((art) => (
+            <Image
+              class="art"
+              src={art.src}
+              alt={art.alt}
+              widths={[640, 1024, 1600]}
+              sizes="(min-width: 82rem) 78rem, 100vw"
+              loading="lazy"
+              data-season={art.season}
+              hidden={art.season !== 'default'}
+            />
+          ))
+        }
+      </figure>
+    </div>
     <ul class="team" role="list">
       {
         team.map((member) => (
@@ -140,14 +143,14 @@ const destinations: { key: RouteKey; label: string; text: string }[] = [
 </Base>
 
 <script>
-  // Em dezembro a equipa veste-se a rigor.
-  if (new Date().getMonth() === 11) {
-    document.querySelectorAll<HTMLElement>('[data-team-art]').forEach((frame) => {
-      frame.querySelectorAll<HTMLImageElement>('img[data-season]').forEach((img) => {
-        img.hidden = img.dataset['season'] !== 'natal';
-      });
-    });
-  }
+  import { seasonFor } from '@/lib/season';
+
+  // A arte da equipa muda com a data: Halloween e Natal nos seus períodos,
+  // a clássica no resto do ano. O site é estático, por isso decide no browser.
+  const season = seasonFor(new Date());
+  document.querySelectorAll<HTMLImageElement>('[data-team-art] img[data-season]').forEach((img) => {
+    img.hidden = img.dataset['season'] !== season;
+  });
 </script>
 
 <style>

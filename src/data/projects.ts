@@ -1,7 +1,7 @@
 import type { Localized } from '@/i18n';
 import snapshot from './github.json';
 
-export const CATEGORIES = ['engines', 'tools', 'web', 'community', 'affiliated'] as const;
+export const CATEGORIES = ['engines', 'tools', 'web', 'apps', 'community', 'affiliated'] as const;
 export type Category = (typeof CATEGORIES)[number];
 export type ProjectStatus = 'active' | 'archived' | 'design';
 
@@ -45,8 +45,8 @@ export const projects: readonly Project[] = [
     category: 'engines',
     featured: true,
     summary: {
-      pt: 'Motor de jogos em C++20 sobre SDL3 GPU, com núcleo ECS, scripting em Lua e Dryad e o Doppio, um editor nativo com geradores de materiais, terreno e água.',
-      en: 'A C++20 game engine on SDL3 GPU with an ECS core, Lua and Dryad scripting, and Doppio, a native editor with generators for materials, terrain and water.',
+      pt: 'Motor de jogos em C++20 sobre SDL3 GPU, com núcleo ECS e scripting em Lua e Dryad. O Doppio, o editor, gera materiais, terreno, água e florestas inteiras, e a luz já tem area lights, reflexos, raios na névoa e color grading.',
+      en: 'A C++20 game engine on SDL3 GPU with an ECS core and Lua and Dryad scripting. Doppio, its editor, generates materials, terrain, water and whole forests, and lighting now has area lights, reflections, light rays in fog and color grading.',
     },
     stack: ['C++20', 'SDL3', 'Rust', 'Lua'],
     links: [
@@ -147,12 +147,32 @@ export const projects: readonly Project[] = [
     stack: ['C++'],
   },
   {
+    repo: 'devscafecommunity/vinux',
+    name: 'vinux',
+    category: 'tools',
+    summary: {
+      pt: 'Põe headsets de realidade virtual a funcionar em Linux, incluindo os que já ninguém suporta: uma receita por headset e ferramentas para diagnosticar, corrigir, acompanhar o tracking e arrancar a sessão.',
+      en: 'Gets virtual reality headsets running on Linux, including the ones nobody supports any more: one recipe per headset and tools to diagnose, fix, watch tracking and start a session.',
+    },
+    stack: ['Rust'],
+  },
+  {
+    repo: 'devscafecommunity/synthlabz',
+    name: 'SynthLabz',
+    category: 'tools',
+    summary: {
+      pt: 'Estação de síntese modular baseada em nós: motor de áudio sem locks, qualquer parâmetro aceita um cabo de modulação e o MIDI liga-se a quente.',
+      en: 'A node-based modular synthesis workstation: a lock-free audio engine, any parameter takes a modulation cable and MIDI devices plug in hot.',
+    },
+    stack: ['Rust', 'iced'],
+  },
+  {
     repo: 'devscafecommunity/mimi',
     name: 'MiMi',
     category: 'tools',
     summary: {
-      pt: 'Sistema operativo cognitivo para agentes autónomos: núcleo híbrido em Rust e C++ e microagentes que comunicam por um message bus.',
-      en: 'A cognitive operating system for autonomous agents: a hybrid Rust and C++ core with micro-agents talking over a message bus.',
+      pt: 'Sistema operativo cognitivo para agentes autónomos, com núcleo em Rust e C++ e microagentes num message bus. Corre localmente, com modelos locais, memórias, REPL e app de computador.',
+      en: 'A cognitive operating system for autonomous agents, with a Rust and C++ core and micro-agents on a message bus. It runs locally, with local models, memories, a REPL and a desktop app.',
     },
     stack: ['Rust', 'C++'],
   },
@@ -225,6 +245,26 @@ export const projects: readonly Project[] = [
       en: 'A platform to set goals and turn them into action plans you can track.',
     },
     stack: ['TypeScript'],
+  },
+  {
+    repo: 'devscafecommunity/-KeyNihon-',
+    name: 'KeyNihon',
+    category: 'apps',
+    summary: {
+      pt: 'Aprende japonês a escrever: pratica hiragana, katakana e kanji a digitar no teu teclado, com 40 lições do N5 ao N2 e revisão espaçada.',
+      en: 'Learn Japanese by typing: practise hiragana, katakana and kanji on your own keyboard, with 40 lessons from N5 to N2 and spaced review.',
+    },
+    stack: ['Dart', 'Flutter'],
+  },
+  {
+    repo: 'devscafecommunity/meapps',
+    name: 'MeApps',
+    category: 'apps',
+    summary: {
+      pt: 'Apps do dia a dia que guardam tudo no teu telemóvel: lembretes, tarefas, orçamento e hábitos, com o mesmo visual.',
+      en: 'Everyday apps that keep everything on your phone: reminders, tasks, budget and habits, all with the same look.',
+    },
+    stack: ['Dart', 'Flutter'],
   },
   {
     repo: 'devscafecommunity/codeforge',
