@@ -6,7 +6,7 @@ export const site = {
   github: 'https://github.com/devscafecommunity',
   repo: 'https://github.com/devscafecommunity/web',
   // Convite do README da organização. Trocar aqui quando houver um convite novo.
-  discord: 'https://discord.gg/skwJuprZAP',
+  discord: 'https://discord.gg/pH8emUcbcS',
   studio: { name: 'Cappello Studio', url: 'https://capellostudio.devscafe.org/' },
   youtube: 'https://youtube.com/@devscafecom',
   twitter: 'https://twitter.com/devscafecom',
