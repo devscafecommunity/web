@@ -13,7 +13,18 @@ const blog = defineCollection({
     author: z.string(),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
+    // Publicação que mostra o leitor do estudo (línguas e versões) em vez do corpo.
+    study: z.boolean().default(false),
   }),
 });
 
-export const collections = { blog };
+// Textos do estudo de autonomia cognitiva: src/content/study/<língua>/<versão>.md
+const study = defineCollection({
+  loader: glob({ pattern: '{pt-br,pt-pt,en}/*.md', base: './src/content/study' }),
+  schema: z.object({
+    title: z.string(),
+    toc: z.array(z.object({ id: z.string(), level: z.number(), text: z.string() })).default([]),
+  }),
+});
+
+export const collections = { blog, study };
