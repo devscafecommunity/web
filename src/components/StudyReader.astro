@@ -285,4 +285,15 @@ const panels = await Promise.all(
     margin-inline: auto;
     mix-blend-mode: multiply;
   }
+
+  /* No telemóvel a figura mantém um tamanho legível e desliza para o lado. */
+  @media (max-width: 36rem) {
+    .study__body :global(p:has(> img)) {
+      overflow-x: auto;
+    }
+
+    .study__body :global(img) {
+      min-width: 36rem;
+    }
+  }
 </style>
