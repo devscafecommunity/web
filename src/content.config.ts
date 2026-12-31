@@ -20,7 +20,7 @@ const blog = defineCollection({
 
 // Textos do estudo de autonomia cognitiva: src/content/study/<língua>/<versão>.md
 const study = defineCollection({
-  loader: glob({ pattern: '{pt-br,pt-pt,en}/*.md', base: './src/content/study' }),
+  loader: glob({ pattern: '{pt-br,en}/*.md', base: './src/content/study' }),
   schema: z.object({
     title: z.string(),
     toc: z.array(z.object({ id: z.string(), level: z.number(), text: z.string() })).default([]),
