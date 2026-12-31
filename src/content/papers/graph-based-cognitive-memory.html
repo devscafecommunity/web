@@ -1,0 +1,269 @@
+<h2 id="resumo">Resumo</h2>
+<p>Modelos de Linguagem de Grande Porte (LLMs) enfrentam limitações
+severas de custo e processamento devido ao crescimento quadrático da
+computação associado à janela de contexto. Este trabalho propõe uma
+arquitetura de memória híbrida bimodal (Curto e Longo Prazo) que
+substitui a busca semântica tradicional baseada em arquivos planos por
+um ecossistema integrado de <strong>Grafos de Conhecimento
+(Neo4j)</strong> e <strong>Caches de Alta Velocidade (Redis)</strong>.
+Adicionalmente, introduz-se um formalismo matemático para um
+<strong>Mecanismo de Atenção Exógeno Direcionado à Tarefa</strong>,
+operando diretamente na camada de recuperação de dados. Demonstramos que
+a habilidade nativa dos LLMs em gerar consultas estruturadas (Cypher)
+combinada a filtros de atenção matemáticos reduz drasticamente o consumo
+de tokens, elimina o fenômeno <em>Lost in the Middle</em> e minimiza a
+latência de inferência.</p>
+<p><span><strong>Palavras-chave:</strong> Grafos de Conhecimento, Neo4j,
+Redis, LLM, Agentes de IA, RAG, Atenção Exógena, Gestão de
+Tokens.</span></p>
+<details class="paper__toc">
+<summary>Sumário</summary>
+<ul>
+<li class="paper__toc-2"><a href="#resumo">Resumo</a></li>
+<li class="paper__toc-2"><a href="#introdução">1 Introdução</a></li>
+<li class="paper__toc-2"><a href="#componentes-da-arquitetura-de-memória-bimodal">2 Componentes da Arquitetura de Memória Bimodal</a></li>
+<li class="paper__toc-3"><a href="#memória-de-longo-prazo-neo4j-vs.-arquivos-planos">2.1 Memória de Longo Prazo: Neo4j vs. Arquivos Planos</a></li>
+<li class="paper__toc-3"><a href="#memória-de-curto-prazo-redis-como-espaço-de-rascunho-cognitivo">2.2 Memória de Curto Prazo: Redis como Espaço de Rascunho Cognitivo</a></li>
+<li class="paper__toc-2"><a href="#formalismo-matemático-para-controle-de-memória">3 Formalismo Matemático para Controle de Memória</a></li>
+<li class="paper__toc-3"><a href="#algoritmo-de-decisão-de-roteamento-curto-vs.-longo-prazo">3.1 Algoritmo de Decisão de Roteamento (Curto vs. Longo Prazo)</a></li>
+<li class="paper__toc-3"><a href="#otimização-de-cache-via-lfu-com-decaimento-temporal-aging">3.2 Otimização de Cache via LFU com Decaimento Temporal (Aging)</a></li>
+<li class="paper__toc-3"><a href="#recuperação-por-subgrafos-esparsos-sob-restrição-de-orçamento">3.3 Recuperação por Subgrafos Esparsos sob Restrição de Orçamento</a></li>
+<li class="paper__toc-2"><a href="#mecanismo-de-atenção-exógena-direcionada-à-tarefa">4 Mecanismo de Atenção Exógena Direcionada à Tarefa</a></li>
+<li class="paper__toc-2"><a href="#implementação-algorítmica">5 Implementação Algorítmica</a></li>
+<li class="paper__toc-2"><a href="#conclusão-e-trabalhos-futuros">6 Conclusão e Trabalhos Futuros</a></li>
+</ul>
+</details>
+<h2 data-number="1" id="introdução"><span
+class="header-section-number">1</span> Introdução</h2>
+<p>A arquitetura tradicional de <em>Retrieval-Augmented Generation</em>
+(RAG) baseada em bancos de dados vetoriais puros enfrenta dois gargalos
+fundamentais no desenvolvimento de agentes autônomos:</p>
+<ol>
+<li><p><strong>Ineficiência de Tokens:</strong> A injeção de documentos
+inteiros ou múltiplos <em>chunks</em> densos de texto satura a janela de
+contexto com redundâncias e ruídos textuais.</p></li>
+<li><p><strong>Perda de Contexto Relacional Global:</strong> Fragmentos
+isolados de texto perdem as conexões causais, estruturais e de rede que
+ligam diferentes entidades informacionais ao longo do tempo.</p></li>
+</ol>
+<p>Ao transicionar para um modelo de <strong>Memória Baseada em
+Grafos</strong>, os dados são estruturados como entidades (Nós) e
+interações (Arestas), permitindo uma recuperação cirúrgica do
+conhecimento. Este artigo detalha os fundamentos operacionais, os
+modelos matemáticos de controle e os algoritmos de filtragem por atenção
+exógena necessários para potencializar sistemas multi-agentes.</p>
+<h2 data-number="2"
+id="componentes-da-arquitetura-de-memória-bimodal"><span
+class="header-section-number">2</span> Componentes da Arquitetura de
+Memória Bimodal</h2>
+<h3 data-number="2.1"
+id="memória-de-longo-prazo-neo4j-vs.-arquivos-planos"><span
+class="header-section-number">2.1</span> Memória de Longo Prazo: Neo4j
+vs. Arquivos Planos</h3>
+<p>Buscar informações cruzando diretórios de arquivos textuais ou
+partições vetoriais massivas gera alta complexidade computacional e
+imprevisibilidade no consumo de tokens. O Neo4j supera essa barreira por
+meio da indexação topológica por proximidade.</p>
+<p>Quando um agente interage com um conceito, o grafo expõe de forma
+determinística as propriedades locais adjacentes (ex: prazos,
+dependências, restrições). Além disso, o grafo opera a consolidação de
+entidades: interações repetidas sobre o mesmo tema convergem para os
+mesmos nós centrais, eliminando a duplicação de dados textuais no prompt
+do modelo.</p>
+<h3 data-number="2.2"
+id="memória-de-curto-prazo-redis-como-espaço-de-rascunho-cognitivo"><span
+class="header-section-number">2.2</span> Memória de Curto Prazo: Redis
+como Espaço de Rascunho Cognitivo</h3>
+<p>Informações voláteis e de curtíssima validade (como códigos de
+verificação, estados intermediários de execução ou instruções
+momentâneas do usuário) poluem o histórico da conversa se forem mantidas
+diretamente no prompt.</p>
+<p>O Redis atua como a memória RAM de acesso rápido do sistema
+operacional do agente. Através de mecanismos de <em>Function
+Calling</em>, a própria IA determina a gravação de dados temporários sob
+políticas de expiração estritas (<em>Time-to-Live</em> — TTL), aliviando
+a carga contextual interna.</p>
+<h2 data-number="3"
+id="formalismo-matemático-para-controle-de-memória"><span
+class="header-section-number">3</span> Formalismo Matemático para
+Controle de Memória</h2>
+<p>Para evitar a saturação de ambos os bancos de dados e garantir a
+eficiência econômica do sistema, a transição entre as camadas de memória
+é governada por funções matemáticas estritas.</p>
+<h3 data-number="3.1"
+id="algoritmo-de-decisão-de-roteamento-curto-vs.-longo-prazo"><span
+class="header-section-number">3.1</span> Algoritmo de Decisão de
+Roteamento (Curto vs. Longo Prazo)</h3>
+<p>Toda nova unidade de informação
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+gerada em um tempo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+é submetida a uma <strong>Função de Utilidade da Informação
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>U</mi><annotation encoding="application/x-tex">U</annotation></semantics></math>)</strong>:</p>
+<p><span class="paper__eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mi>α</mi><mo>⋅</mo><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>+</mo><mi>β</mi><mo>⋅</mo><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>−</mo><mi>γ</mi><mo>⋅</mo><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">U(x, t) = \alpha \cdot F(x) + \beta \cdot C(x) - \gamma \cdot \Delta t</annotation></semantics></math><span>(1)</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">F(x) \in [0, 1]</annotation></semantics></math>
+é a frequência estimada ou real de acessos ao conceito
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∈</mo><mrow><mo stretchy="true" form="prefix">[</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">]</mo></mrow></mrow><annotation encoding="application/x-tex">C(x) \in [0, 1]</annotation></semantics></math>
+é a métrica de centralidade de conexão do nó no grafo
+existente.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi><mo>=</mo><mi>t</mi><mo>−</mo><msub><mi>t</mi><mtext mathvariant="normal">criacao</mtext></msub></mrow><annotation encoding="application/x-tex">\Delta t = t - t_{\text{criacao}}</annotation></semantics></math>
+é a distância temporal desde o registro do evento.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>,</mo><mi>β</mi><mo>,</mo><mi>γ</mi></mrow><annotation encoding="application/x-tex">\alpha, \beta, \gamma</annotation></semantics></math>
+são hiperparâmetros de ponderação do sistema.</p></li>
+</ul>
+<p>A política de roteamento executa as seguintes condições de
+contorno:</p>
+<p><span class="paper__eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">Destino</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mtable><mtr><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">Persistir no Neo4j</mtext><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">se </mtext><mspace width="0.333em"></mspace></mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><msub><mi>τ</mi><mtext mathvariant="normal">high</mtext></msub></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">Manter no Redis Cache</mtext><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">se </mtext><mspace width="0.333em"></mspace></mrow><msub><mi>τ</mi><mtext mathvariant="normal">low</mtext></msub><mo>≤</mo><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><msub><mi>τ</mi><mtext mathvariant="normal">high</mtext></msub></mtd></mtr><mtr><mtd columnalign="left" style="text-align: left"><mtext mathvariant="normal">Descarte Contextual (Esquecimento)</mtext><mo>,</mo></mtd><mtd columnalign="left" style="text-align: left"><mrow><mtext mathvariant="normal">se </mtext><mspace width="0.333em"></mspace></mrow><mi>U</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&lt;</mo><msub><mi>τ</mi><mtext mathvariant="normal">low</mtext></msub></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">\text{Destino}(x) =
+\begin{cases}
+\text{Persistir no Neo4j},              &amp; \text{se } U(x, t) &gt; \tau_{\text{high}} \\
+\text{Manter no Redis Cache},            &amp; \text{se } \tau_{\text{low}} \le U(x, t) \le \tau_{\text{high}} \\
+\text{Descarte Contextual (Esquecimento)}, &amp; \text{se } U(x, t) &lt; \tau_{\text{low}}
+\end{cases}</annotation></semantics></math><span>(2)</span></span></p>
+<h3 data-number="3.2"
+id="otimização-de-cache-via-lfu-com-decaimento-temporal-aging"><span
+class="header-section-number">3.2</span> Otimização de Cache via LFU com
+Decaimento Temporal (Aging)</h3>
+<p>Para mitigar a ineficiência de políticas LRU convencionais frente a
+padrões de picos estocásticos de diálogos, adota-se o LFU com
+<em>Aging</em>. A frequência ajustada
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>F</mi><mtext mathvariant="normal">adj</mtext></msub><annotation encoding="application/x-tex">F_{\text{adj}}</annotation></semantics></math>
+é calculada via média móvel exponencial:</p>
+<p><span class="paper__eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mtext mathvariant="normal">adj</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mi>F</mi><mtext mathvariant="normal">adj</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi><mi>Δ</mi><mi>t</mi></mrow></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">F_{\text{adj}}(t) = F_{\text{adj}}(t-1) \cdot e^{-\lambda \Delta t} + 1</annotation></semantics></math><span>(3)</span></span></p>
+<p>Onde
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>λ</mi><annotation encoding="application/x-tex">\lambda</annotation></semantics></math>
+representa a taxa de decaimento do esquecimento e
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Δ</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\Delta t</annotation></semantics></math>
+o intervalo de tempo desde a última requisição. O TTL dinâmico no Redis
+é parametrizado por:</p>
+<p><span class="paper__eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext mathvariant="normal">TTL</mtext><mrow><mo stretchy="true" form="prefix">(</mo><mi>x</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><msub><mtext mathvariant="normal">TTL</mtext><mtext mathvariant="normal">base</mtext></msub><mo>⋅</mo><mo>ln</mo><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mn>1</mn><mo>+</mo><msub><mi>F</mi><mtext mathvariant="normal">adj</mtext></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>t</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\text{TTL}(x) = \text{TTL}_{\text{base}} \cdot \ln\!\left(1 + F_{\text{adj}}(t)\right)</annotation></semantics></math><span>(4)</span></span></p>
+<h3 data-number="3.3"
+id="recuperação-por-subgrafos-esparsos-sob-restrição-de-orçamento"><span
+class="header-section-number">3.3</span> Recuperação por Subgrafos
+Esparsos sob Restrição de Orçamento</h3>
+<p>Para impedir o fenômeno de <em>Graph Explosion</em> (onde a busca por
+caminhos adjacentes consome tokens em excesso), a busca restringe a
+extração a um subgrafo
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math>
+cuja soma total de tokens das propriedades não exceda um orçamento
+linear rígido
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>Ω</mi><annotation encoding="application/x-tex">\Omega</annotation></semantics></math>:</p>
+<p><span class="paper__eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>max</mo><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>S</mi></mrow></munder><mrow><mi mathvariant="normal">R</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">l</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">v</mi><mover><mi mathvariant="normal">a</mi><mo accent="true">̂</mo></mover><mi mathvariant="normal">n</mi><mi mathvariant="normal">c</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mspace width="1.0em"></mspace><mtext mathvariant="normal">sujeito a</mtext><mspace width="1.0em"></mspace><munder><mo>∑</mo><mrow><mi>v</mi><mo>∈</mo><mi>S</mi></mrow></munder><mrow><mi mathvariant="normal">T</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">k</mi><mi mathvariant="normal">e</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">s</mi></mrow><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>≤</mo><mi>Ω</mi></mrow><annotation encoding="application/x-tex">\max \sum_{v \in S} \mathrm{Relev\hat{a}ncia}(v)
+\quad \text{sujeito a} \quad
+\sum_{v \in S} \mathrm{Tokens}(v) \le \Omega</annotation></semantics></math><span>(5)</span></span></p>
+<h2 data-number="4"
+id="mecanismo-de-atenção-exógena-direcionada-à-tarefa"><span
+class="header-section-number">4</span> Mecanismo de Atenção Exógena
+Direcionada à Tarefa</h2>
+<p>Injetar grandes volumes de dados no prompt causa a degradação da
+atenção intrínseca do LLM. Propõe-se um <strong>Mecanismo de Atenção
+Exógeno</strong> executado fora da rede neural do modelo de linguagem,
+reduzindo a complexidade de atenção quadrática original para filtros
+lineares na camada de dados.</p>
+<p>O peso de atenção exógena
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>
+de um nó
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+em relação a uma tarefa específica do agente
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>
+e ao histórico recente do chat
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math>
+é definido através do Scaled Dot-Product Attention adaptado:</p>
+<p><span class="paper__eq"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>T</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><mi>K</mi><msup><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mi>⊤</mi></msup></mrow><msqrt><mi>d</mi></msqrt></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><mo>⋅</mo><msub><mi>W</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">A(v, T, H) = \mathrm{Softmax}\!\left( \frac{Q(T,H) \cdot K(v)^{\top}}{\sqrt{d}} \right) \cdot W_c(v)</annotation></semantics></math><span>(6)</span></span></p>
+<p>Onde:</p>
+<ul>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>T</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">Q(T, H)</annotation></semantics></math>
+(<strong>Query</strong>): Vetor de embedding gerado a partir da
+descrição da tarefa e contexto operacional recente do agente.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">K(v)</annotation></semantics></math>
+(<strong>Key</strong>): Vetor de embedding contendo as propriedades
+intrínsecas e metadados do nó
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+(ou chave de cache).</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msqrt><mi>d</mi></msqrt><annotation encoding="application/x-tex">\sqrt{d}</annotation></semantics></math>:
+Fator de escala baseado na dimensionalidade vetorial
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math>
+para estabilização do gradiente.</p></li>
+<li><p><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>c</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">W_c(v)</annotation></semantics></math>
+(<strong>Peso de Contexto Causal</strong>): Multiplicador topológico
+proporcional à Centralidade de Grau
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>D</mi></msub><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mo>deg</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">C_D(v) = \deg(v)</annotation></semantics></math>
+no Neo4j.</p></li>
+</ul>
+<p>O operador Softmax garante que
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>v</mi></msub><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>T</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\sum_v A(v, T, H) = 1</annotation></semantics></math>.
+Um limiar estrito de corte
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+é estabelecido, de forma que o nó
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>v</mi><annotation encoding="application/x-tex">v</annotation></semantics></math>
+é injetado no prompt final apenas se
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mrow><mo stretchy="true" form="prefix">(</mo><mi>v</mi><mo>,</mo><mi>T</mi><mo>,</mo><mi>H</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>&gt;</mo><mi>θ</mi></mrow><annotation encoding="application/x-tex">A(v, T, H) &gt; \theta</annotation></semantics></math>.</p>
+<h2 data-number="5" id="implementação-algorítmica"><span
+class="header-section-number">5</span> Implementação Algorítmica</h2>
+<p>O seguinte algoritmo demonstra o fluxo de condensação contextual
+orientado por atenção e restrição orçamentária:</p>
+<p class="paper__caption">Listagem: Middleware de Gerenciamento Cognitivo de Contexto</p>
+<pre class="python" data-language="Python"><code>import numpy as np
+
+def calcular_softmax(valores):
+    exp_v = np.exp(valores - np.max(valores))
+    return exp_v / exp_v.sum()
+
+def condensar_contexto_por_atencao(task_desc, hist_curto,
+                                   nos_neo4j, limite_tokens=600):
+    # 1. Gerar o vetor Query (Q) baseado na Task do Bot
+    vetor_query = obter_embedding(
+        f&quot;Task: {task_desc} | Historico: {hist_curto}&quot;
+    )
+
+    candidatos_memoria = []
+    chaves_e_valores = nos_neo4j + buscar_chaves_recentes_redis()
+
+    scores_brutos = []
+    dimensao_d = len(vetor_query)
+
+    # 2. Calcular o score bruto via Produto Escalar Escalonado
+    for item in chaves_e_valores:
+        vetor_key = obter_embedding(item.texto_para_indexacao)
+        score = np.dot(vetor_query, vetor_key) / np.sqrt(dimensao_d)
+
+        # Ponderacao topologica exogena (Neo4j)
+        if item.origem == &quot;Neo4j&quot;:
+            score *= (1 + item.centralidade_grau * 0.1)
+
+        scores_brutos.append(score)
+
+    # 3. Aplicar Softmax para distribuicao de Atencao
+    pesos_atencao = calcular_softmax(scores_brutos)
+
+    for i, item in enumerate(chaves_e_valores):
+        item.atencao = pesos_atencao[i]
+        candidatos_memoria.append(item)
+
+    candidatos_memoria.sort(key=lambda x: x.atencao, reverse=True)
+
+    # 4. Preenchimento dinamico do orcamento de tokens (Omega)
+    contexto_otimizado = []
+    tokens_acumulados = 0
+
+    for item in candidatos_memoria:
+        if tokens_acumulados + item.tokens &gt; limite_tokens:
+            break
+        contexto_otimizado.append(item.conteudo_real)
+        tokens_acumulados += item.tokens
+
+    return contexto_otimizado</code></pre>
+<h2 data-number="6" id="conclusão-e-trabalhos-futuros"><span
+class="header-section-number">6</span> Conclusão e Trabalhos
+Futuros</h2>
+<p>A integração de Neo4j e Redis estruturada sob filtros de atenção
+exógenos matematizados altera o paradigma de desenvolvimento de sistemas
+baseados em LLM. Ao delegar o processamento de busca semântica
+relacional e o gerenciamento de estado para algoritmos dedicados fora do
+transformador, o agente de IA passa a agir como uma unidade de
+processamento pura e focada. Como trabalhos futuros, sugere-se o estudo
+empírico da calibração dinâmica dos limiares de corte
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>θ</mi><annotation encoding="application/x-tex">\theta</annotation></semantics></math>
+sob variações abruptas de tarefas complexas.</p>

@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from 'astro';
+import PaperView from '@/views/PaperView.astro';
+import { papers, type Paper } from '@/data/library';
+
+interface Props {
+  paper: Paper;
+}
+
+export const getStaticPaths = (() =>
+  papers.map((paper) => ({ params: { slug: paper.slug }, props: { paper } }))) satisfies GetStaticPaths;
+
+const { paper } = Astro.props;
+---
+
+<PaperView paper={paper} lang="en" />

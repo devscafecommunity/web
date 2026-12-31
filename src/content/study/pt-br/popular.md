@@ -3,7 +3,7 @@ title: "Estamos deixando de pensar? Como usar a inteligência artificial sem ent
 toc: [{"id":"br-p-1","level":2,"text":"Três palavras para começar"},{"id":"br-p-2","level":2,"text":"A história da internet \"morta\""},{"id":"br-p-3","level":2,"text":"O experimento na escola"},{"id":"br-p-4","level":2,"text":"Por que o caminho fácil engana"},{"id":"br-p-5","level":2,"text":"Quando a IA ajuda"},{"id":"br-p-6","level":2,"text":"Como desconfiar de conteúdo ruim"},{"id":"br-p-7","level":2,"text":"Para pais e professores"},{"id":"br-p-8","level":2,"text":"Textos parecidos"},{"id":"br-p-9","level":2,"text":"Um exemplo"},{"id":"br-p-10","level":2,"text":"Seis passos"},{"id":"br-p-11","level":2,"text":"Cuidados"},{"id":"br-p-12","level":2,"text":"No Brasil"},{"id":"br-p-13","level":2,"text":"O que dá para afirmar"},{"id":"br-p-14","level":2,"text":"Notícias pelo chat"},{"id":"br-p-15","level":2,"text":"Nem todo mundo começa do mesmo lugar"},{"id":"br-p-16","level":2,"text":"Para conversar"},{"id":"br-p-17","level":2,"text":"Glossário"},{"id":"br-p-18","level":2,"text":"Referências"}]
 ---
 
-*Para quem tem a partir de uns 12 anos. Versão de 31 de dezembro de 2026, ainda sem revisão de um adulto especialista.*
+*Para quem tem a partir de uns 12 anos. Versão de 31 de dezembro de 2026. Revisado pelo autor.*
 
 Muita gente já usa programas de inteligência artificial para fazer a lição. Você digita uma questão de matemática e, em poucos segundos, aparece a solução completa. Copiando todas, a lista fica pronta em dez minutos. O problema costuma aparecer depois, na prova, quando é preciso resolver sozinho uma questão parecida.
 

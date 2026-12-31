@@ -11,8 +11,6 @@ This article examines the conditions under which exposure to low-quality synthet
 
 **Keywords:** cognitive autonomy; generative artificial intelligence; cognitive offloading; information quality; learning.
 
-**Submission date:** not submitted. **Approval date:** not applicable.
-
 <h2 id="en-a-2">1 Introduction</h2>
 
 A student opens an AI assistant, pastes in the statement of an exercise and receives the solution in seconds. The exercise is done. Whether she learned to solve it is another question, and the answer depends on what she did between the question and the delivery. The same tool can return a finished solution or a hint, explain an error or hide it, extend what someone can do or replace the effort that would teach them to do it.
@@ -424,7 +422,6 @@ The proportionate response is to preserve moments of attempting, verifying and p
 
 To answer the central question: exposure to low-quality content raises what needs to be checked, although the effect of this on capacities has not been measured; offloading harms learning under identified conditions, especially when it replaces the attempt; and practices that preserve attempting, verifying and rebuilding have partial support, never tested together.
 
-
 <h2 id="en-a-40">References</h2>
 
 AGARWAL, Dhruv; NAAMAN, Mor; VASHISTHA, Aditya. AI suggestions homogenize writing toward Western styles and diminish cultural nuances. **Proceedings of CHI '25**, 2025. Available at: <https://arxiv.org/html/2409.11360v3>. Accessed: 30 Dec. 2026.
@@ -606,7 +603,6 @@ WIKIPEDIA. Dead Internet theory. **Wikipedia**, 2026. Available at: <https://en.
 ZHAI, Chunpeng; WIBOWO, Santoso; LI, Lily D. The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. **Smart Learning Environments**, v. 11, 2024. DOI: 10.1186/s40561-024-00316-7. Available at: <https://link.springer.com/article/10.1186/s40561-024-00316-7>. Accessed: 30 Dec. 2026.
 
 ÇETIN, İsmail. Large effects, fragile evidence: an umbrella review of meta-analyses on generative AI and learners' cognitive outcomes. **Research Square**, 2026. DOI: 10.21203/rs.3.rs-11962728/v1. Available at: <https://www.researchsquare.com/article/rs-11962728/v1>. Accessed: 30 Dec. 2026.
-
 
 <h2 id="en-a-41">Glossary</h2>
 

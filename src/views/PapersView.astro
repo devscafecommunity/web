@@ -10,31 +10,23 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-// Artigo publicado no próprio site; `papers` só lista os que estão no devpapers.
+// Artigo que só existe no site; os de `papers` também estão no devpapers.
 const own = await getEntry('study', lang === 'pt' ? 'pt-br/artigo' : 'en/artigo');
 const ownTitle = own?.data.title ?? 'Autonomia cognitiva';
 const ownAuthor = 'Patrick Oliveira Vagetti (DevFalconszz)';
+const ownId = '0000000004';
 ---
 
 <ContentShell lang={lang} section="papers">
   <SearchList lang={lang} id="pesquisa-artigos">
     <ul class="rows" role="list">
-      <li class="row" data-search={[ownTitle, 'IA', ownAuthor, '2026'].join(' ')}>
-        <p class="mono muted">{lang === 'pt' ? 'estudo' : 'study'}</p>
-        <div class="stack-s">
-          <h2 class="row__title row__title--long">
-            <a href={`${route('papers', lang)}autonomia-cognitiva/`}>{ownTitle}</a>
-          </h2>
-          <p class="mono muted">IA · {ownAuthor} · 2026</p>
-        </div>
-      </li>
       {
         papers.map((paper) => (
           <li class="row" data-search={[paper.title, paper.area, paper.author, paper.year, paper.id].join(' ')}>
             <p class="mono muted">{paper.id}</p>
             <div class="stack-s">
               <h2 class="row__title row__title--long">
-                <a href={paper.href} rel="noopener" lang="pt">
+                <a href={`${route('papers', lang)}${paper.slug}/`} lang="pt">
                   {paper.title}
                 </a>
               </h2>
@@ -45,6 +37,15 @@ const ownAuthor = 'Patrick Oliveira Vagetti (DevFalconszz)';
           </li>
         ))
       }
+      <li class="row" data-search={[ownTitle, 'IA', ownAuthor, '2026', ownId].join(' ')}>
+        <p class="mono muted">{ownId}</p>
+        <div class="stack-s">
+          <h2 class="row__title row__title--long">
+            <a href={`${route('papers', lang)}autonomia-cognitiva/`}>{ownTitle}</a>
+          </h2>
+          <p class="mono muted">IA · {ownAuthor} · 2026</p>
+        </div>
+      </li>
     </ul>
   </SearchList>
 </ContentShell>
