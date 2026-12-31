@@ -21,6 +21,8 @@ export interface Book {
 
 export interface Paper {
   readonly id: string;
+  /** Endereço da página do artigo no site; o texto está em src/content/papers. */
+  readonly slug: string;
   readonly title: string;
   readonly area: string;
   readonly author: string;
@@ -78,6 +80,7 @@ export const books: readonly Book[] = [
 export const papers: readonly Paper[] = [
   {
     id: '0000000001',
+    slug: 'graph-based-cognitive-memory',
     title:
       'Graph-Based Cognitive Memory: Otimizando o Uso de Tokens em Agentes de IA via Neo4j, Redis e Mecanismos de Atenção Exógenos',
     area: 'IA · LLM · agentic',
@@ -87,6 +90,7 @@ export const papers: readonly Paper[] = [
   },
   {
     id: '0000000003',
+    slug: 's-grace',
     title:
       'S-GRACE: Sistema de Recomendação Vetorial Baseado em Grafos de Conhecimento Heterogêneos e Embeddings Latentes',
     area: 'IA · recommendation systems',
