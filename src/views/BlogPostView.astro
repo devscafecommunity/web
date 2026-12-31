@@ -47,7 +47,7 @@ const alternate = translated ? postPath(slug, otherLang(lang)) : route('blog', o
     {
       entry.data.study ? (
         <div>
-          <StudyReader kind="study" start={lang === 'pt' ? 'pt-BR' : 'en'} />
+          <StudyReader kind="study" lang={lang} />
         </div>
       ) : (
         <div class="prose">

@@ -1,25 +1,22 @@
 ---
 import { getCollection, render } from 'astro:content';
-import { route } from '@/i18n';
+import { route, type Lang } from '@/i18n';
 
-/* Leitor do estudo: o mesmo texto em três línguas e, no blog, em duas versões. */
+/* Leitor do estudo: o texto segue a língua do site e, no blog, tem duas versões. */
 
-type Code = 'pt-BR' | 'pt-PT' | 'en';
 type Version = 'cientifica' | 'popular' | 'artigo';
 
 interface Props {
   kind: 'study' | 'article';
-  start: Code;
+  lang: Lang;
 }
 
-const { kind, start } = Astro.props;
+const { kind, lang } = Astro.props;
 
-const LANGUAGES = [
-  {
+const LANGUAGE = {
+  pt: {
     code: 'pt-BR',
     folder: 'pt-br',
-    site: 'pt',
-    button: 'Português (BR)',
     versions: 'Versão do texto',
     scientific: 'Versão científica',
     popular: 'Versão popular',
@@ -27,23 +24,9 @@ const LANGUAGES = [
     article: 'Ler o artigo completo',
     pdf: 'Baixar o artigo em PDF',
   },
-  {
-    code: 'pt-PT',
-    folder: 'pt-pt',
-    site: 'pt',
-    button: 'Português (PT)',
-    versions: 'Versão do texto',
-    scientific: 'Versão científica',
-    popular: 'Versão popular',
-    contents: 'Índice',
-    article: 'Ler o artigo completo',
-    pdf: 'Descarregar o artigo em PDF (só em português do Brasil)',
-  },
-  {
+  en: {
     code: 'en',
     folder: 'en',
-    site: 'en',
-    button: 'English',
     versions: 'Text version',
     scientific: 'Scientific version',
     popular: 'Popular version',
@@ -51,7 +34,9 @@ const LANGUAGES = [
     article: 'Read the full article',
     pdf: 'Download the article as PDF (Brazilian Portuguese only)',
   },
-] as const;
+} as const;
+
+const language = LANGUAGE[lang];
 
 const versions: readonly Version[] = kind === 'study' ? ['cientifica', 'popular'] : ['artigo'];
 const first = versions[0] ?? 'artigo';
@@ -63,71 +48,37 @@ const find = (id: string) => {
 };
 
 const panels = await Promise.all(
-  LANGUAGES.flatMap((language) =>
-    versions.map(async (version) => {
-      const entry = find(`${language.folder}/${version}`);
-      const { Content } = await render(entry);
-      const extra = kind === 'article' ? find(`${language.folder}/siglas`) : undefined;
-      const Abbreviations = extra ? (await render(extra)).Content : undefined;
-      return { language, version, entry, Content, abbreviationsTitle: extra?.data.title, Abbreviations };
-    }),
-  ),
+  versions.map(async (version) => {
+    const entry = find(`${language.folder}/${version}`);
+    const { Content } = await render(entry);
+    const extra = kind === 'article' ? find(`${language.folder}/siglas`) : undefined;
+    const Abbreviations = extra ? (await render(extra)).Content : undefined;
+    return { version, entry, Content, abbreviationsTitle: extra?.data.title, Abbreviations };
+  }),
 );
 ---
 
-<div class="study stack-l" data-study data-lang={start} data-version={first}>
-  <div class="study__controls" data-controls hidden>
-    <div class="study__group" role="group" aria-label="Idioma / Language">
-      {
-        LANGUAGES.map((language) => (
-          <button
-            type="button"
-            class="study__button"
-            lang={language.code}
-            data-set-lang={language.code}
-            aria-pressed={language.code === start ? 'true' : 'false'}
-          >
-            {language.button}
-          </button>
-        ))
-      }
-    </div>
-    {
-      kind === 'study' &&
-        LANGUAGES.map((language) => (
-          <div
-            class="study__group"
-            role="group"
-            lang={language.code}
-            aria-label={language.versions}
-            data-chrome-lang={language.code}
-            hidden={language.code !== start}
-          >
-            <button type="button" class="study__button" data-set-version="cientifica" aria-pressed="true">
-              {language.scientific}
-            </button>
-            <button type="button" class="study__button" data-set-version="popular" aria-pressed="false">
-              {language.popular}
-            </button>
-          </div>
-        ))
-    }
-  </div>
+<div class="study stack-l" lang={language.code} data-study data-version={first}>
+  {
+    kind === 'study' && (
+      <div class="study__controls" role="group" aria-label={language.versions} data-controls hidden>
+        <button type="button" class="study__button" data-set-version="cientifica" aria-pressed="true">
+          {language.scientific}
+        </button>
+        <button type="button" class="study__button" data-set-version="popular" aria-pressed="false">
+          {language.popular}
+        </button>
+      </div>
+    )
+  }
 
   {
-    panels.map(({ language, version, entry, Content, abbreviationsTitle, Abbreviations }) => (
-      <section
-        class="study__panel stack-m"
-        lang={language.code}
-        data-panel
-        data-panel-lang={language.code}
-        data-panel-version={version}
-        hidden={language.code !== start || version !== first}
-      >
+    panels.map(({ version, entry, Content, abbreviationsTitle, Abbreviations }) => (
+      <section class="study__panel stack-m" data-panel data-panel-version={version} hidden={version !== first}>
         <h2 class="study__title title-m">{entry.data.title}</h2>
         <p class="study__links mono">
           {kind === 'study' && (
-            <a href={`${route('papers', language.site)}autonomia-cognitiva/?idioma=${language.code}`}>
+            <a href={`${route('papers', lang)}autonomia-cognitiva/`}>
               {language.article} →
             </a>
           )}
@@ -162,47 +113,24 @@ const panels = await Promise.all(
 <script>
   for (const root of document.querySelectorAll<HTMLElement>('[data-study]')) {
     const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
-    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-chrome-lang]'));
-    const langButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-set-lang]'));
-    const versionButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-set-version]'));
+    const buttons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-set-version]'));
     const controls = root.querySelector<HTMLElement>('[data-controls]');
-    let lang = root.dataset['lang'] ?? 'pt-BR';
     let version = root.dataset['version'] ?? 'cientifica';
 
     const apply = () => {
-      for (const panel of panels) {
-        panel.hidden = panel.dataset['panelLang'] !== lang || panel.dataset['panelVersion'] !== version;
-      }
-      for (const group of groups) group.hidden = group.dataset['chromeLang'] !== lang;
-      for (const button of langButtons) {
-        button.setAttribute('aria-pressed', String(button.dataset['setLang'] === lang));
-      }
-      for (const button of versionButtons) {
+      for (const panel of panels) panel.hidden = panel.dataset['panelVersion'] !== version;
+      for (const button of buttons) {
         button.setAttribute('aria-pressed', String(button.dataset['setVersion'] === version));
       }
     };
 
-    const url = new URL(window.location.href);
-    const wanted = url.searchParams.get('idioma');
-    if (wanted && panels.some((panel) => panel.dataset['panelLang'] === wanted)) lang = wanted;
-
-    const hash = url.hash.slice(1);
+    const hash = window.location.hash.slice(1);
     const target = hash ? root.querySelector<HTMLElement>(`[id="${CSS.escape(hash)}"]`) : null;
     const owner = target?.closest<HTMLElement>('[data-panel]');
-    if (owner) {
-      lang = owner.dataset['panelLang'] ?? lang;
-      version = owner.dataset['panelVersion'] ?? version;
-    } else if (hash === 'popular' && versionButtons.length > 0) {
-      version = 'popular';
-    }
+    if (owner) version = owner.dataset['panelVersion'] ?? version;
+    else if (hash === 'popular' && buttons.length > 0) version = 'popular';
 
-    for (const button of langButtons) {
-      button.addEventListener('click', () => {
-        lang = button.dataset['setLang'] ?? lang;
-        apply();
-      });
-    }
-    for (const button of versionButtons) {
+    for (const button of buttons) {
       button.addEventListener('click', () => {
         version = button.dataset['setVersion'] ?? version;
         const next = new URL(window.location.href);
@@ -251,16 +179,10 @@ const panels = await Promise.all(
 
 <style>
   .study__controls,
-  .study__group,
   .study__links {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem;
-  }
-
-  .study__controls {
-    justify-content: space-between;
-    gap: 0.75rem 2rem;
   }
 
   .study__links {
