@@ -1,0 +1,125 @@
+---
+import Base from '@/layouts/Base.astro';
+import { otherLang, route, t, type Lang } from '@/i18n';
+import type { Paper } from '@/data/library';
+
+/* Um artigo do devpapers, convertido do LaTeX para HTML (MathML nas fórmulas). */
+
+interface Props {
+  paper: Paper;
+  lang: Lang;
+}
+
+const { paper, lang } = Astro.props;
+const files = import.meta.glob<string>('../content/papers/*.html', { query: '?raw', import: 'default', eager: true });
+const body = files[`../content/papers/${paper.slug}.html`];
+if (!body) throw new Error(`Falta o artigo ${paper.slug} em src/content/papers`);
+const source = lang === 'pt' ? 'Original em LaTeX no devpapers' : 'LaTeX source on devpapers (article in Portuguese)';
+---
+
+<Base
+  lang={lang}
+  title={paper.title}
+  description={paper.title}
+  current="content"
+  alternate={`${route('papers', otherLang(lang))}${paper.slug}/`}
+  article
+>
+  <article class="wrap article">
+    <p class="mono"><a href={route('papers', lang)}>← {t(lang, 'papers.title')}</a></p>
+    <header class="stack-m">
+      <h1 class="title-l" lang="pt">{paper.title}</h1>
+      <p class="mono muted">{paper.id} · {paper.area} · {paper.author} · {paper.year}</p>
+      <p class="mono"><a href={paper.href} rel="noopener">{source} ↗</a></p>
+    </header>
+    <div class="dither-rule" aria-hidden="true"></div>
+    <div class="prose paper" lang="pt">
+      <Fragment set:html={body} />
+    </div>
+  </article>
+</Base>
+
+<style>
+  .article {
+    padding-block: 2rem var(--section);
+  }
+
+  .article > * + * {
+    margin-top: 2.5rem;
+  }
+
+  .paper {
+    overflow-wrap: break-word;
+  }
+
+  .paper :global(.paper__toc) {
+    padding-block: 0.75rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .paper :global(.paper__toc summary) {
+    cursor: pointer;
+  }
+
+  .paper :global(.paper__toc ul) {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .paper :global(.paper__toc-3) {
+    padding-left: 1.3em;
+  }
+
+  .paper :global(:is(h2, h3)) {
+    scroll-margin-top: 1rem;
+  }
+
+  .paper :global(.header-section-number) {
+    margin-right: 0.3em;
+  }
+
+  .paper :global(.paper__eq) {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-block: 0.75em;
+  }
+
+  .paper :global(.paper__eq > math) {
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+
+  .paper :global(.paper__caption) {
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    color: var(--muted);
+  }
+
+  .paper :global(pre) {
+    overflow-x: auto;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.85em;
+    line-height: 1.5;
+  }
+
+  .paper :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  .paper :global(:is(th, td)) {
+    padding: 0.5em 0.7em;
+    border: 1px solid var(--line);
+    text-align: left;
+  }
+
+  .paper :global(a) {
+    overflow-wrap: anywhere;
+  }
+</style>

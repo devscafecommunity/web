@@ -17,8 +17,6 @@ This article examines the conditions under which exposure to low-quality synthet
 
 **Keywords:** cognitive autonomy; generative artificial intelligence; cognitive offloading; information quality; learning.
 
-**Data de submissão:** não submetido. **Data de aprovação:** não se aplica.
-
 <h2 id="pt-a-3">1 Introdução</h2>
 
 Uma estudante abre um assistente de IA, cola o enunciado de um exercício e recebe a solução em segundos. O exercício fica pronto. Se ela aprendeu a resolvê-lo é outra pergunta, e a resposta depende do que fez entre a pergunta e a entrega. A mesma ferramenta pode devolver uma solução acabada ou uma pista, explicar um erro ou escondê-lo, ampliar o que alguém consegue fazer ou substituir o esforço que ensinaria a fazê-lo.
@@ -66,7 +64,6 @@ O tráfego automatizado é o número mais citado e o mais mal lido. Os relatóri
 ![Tráfego automatizado na rede monitorizada, 2022 a 2025](/autonomia/pt-PT/g01.svg)
 
 Fonte: Elaborado a partir de Imperva (2024) e Thales e Imperva (2025; 2026).
-
 
 A passagem para os fluxos mudou o que é escasso. Simon (1971) observou que a informação consome a atenção de quem a recebe, de modo que a abundância de uma produz a pobreza da outra. A frase antecede a web em duas décadas e não é evidência sobre redes sociais, mas dá o enquadramento: quando publicar fica barato, o custo transfere-se para quem precisa de escolher, ler e conferir. Castells (2007) descreveu a comunicação em rede como autocomunicação de massa, em que o próprio utilizador produz, dirige e seleciona mensagens com alcance potencialmente global, o que abre espaço para contestação, além de concentração. As duas leituras convivem: a rede ampliou quem pode falar e multiplicou o que precisa ser filtrado.
 
@@ -141,13 +138,11 @@ A presença de texto de IA cresceu de modo mensurável. A estimativa populaciona
 
 Fonte: Elaborado a partir de Liang et al. (2025).
 
-
 **Gráfico 3** – Resumos biomédicos de 2024 com marcas de uso de modelos
 
 ![Resumos biomédicos de 2024 com marcas de uso de modelos](/autonomia/pt-PT/g10.svg)
 
 Fonte: Elaborado a partir de Kobak et al. (2025).
-
 
 Na web aberta, um estudo com amostras mensais de páginas arquivadas classificou cerca de 35% dos sites novos como gerados ou assistidos por IA em meados de 2025 (Dolezal et al., 2026). A maior prevalência associou-se a maior similaridade semântica (ρ = 0,47) e a tom mais positivo, mas não se encontrou associação significativa com a taxa de erros factuais (ρ = −0,19; p = 0,27). Este resultado nulo contraria a crença, comum entre os inquiridos do próprio estudo, de que a exatidão piorou. Ele depende de um detetor, vale para o inglês e não permite inferir causa. Detetores, aliás, erram de modo desigual: em avaliação de 2023, redações de falantes não nativos foram marcadas como IA em média 61,3% das vezes (Liang et al., 2023).
 
@@ -161,7 +156,6 @@ A persuasão automatizada é possível. Numa experiência com 8.221 adultos, a c
 
 Fonte: Elaborado a partir de Goldstein et al. (2024).
 
-
 O colapso de modelos treinados recursivamente com dados sintéticos (Shumailov et al., 2024) é um fenómeno de aprendizagem automática, que depende das condições de treino e pode ser evitado quando os dados sintéticos se acumulam ao lado dos reais (Gerstgrasser et al., 2024). Não é prova de nada sobre a mente humana.
 
 <h3 id="pt-a-17">5.2 Aprendizagem</h3>
@@ -174,7 +168,6 @@ O ensaio mais informativo para a pergunta deste artigo ocorreu numa escola secun
 
 Fonte: Elaborado a partir de Bastani et al. (2025).
 
-
 Outros resultados apontam na mesma direção com limitações próprias. Entre universitários brasileiros, o grupo que estudou com ChatGPT acertou 57,5% num teste surpresa cerca de 45 dias depois, contra 68,5% do grupo tradicional, com perda de 29,2% dos participantes (Barcaui, 2025) (Gráfico 6). Programadores que aprendiam uma biblioteca nova com assistente fizeram 17% menos pontos num questionário sem IA, sem ganho significativo de tempo; os padrões de uso centrados em perguntas conceptuais tiveram notas altas, em subgrupos minúsculos (Shen; Tamkin, 2026). Numa tarefa de escrita, o apoio do ChatGPT melhorou o ensaio mais que outros apoios, sem diferença em conhecimento ou transferência (Fan et al., 2025).
 
 **Gráfico 6** – Retenção cerca de 45 dias depois do estudo
@@ -183,7 +176,6 @@ Outros resultados apontam na mesma direção com limitações próprias. Entre u
 
 Fonte: Elaborado a partir de Barcaui (2025).
 
-
 Há resultados contrários ou nulos. Iniciantes de 10 a 17 anos com gerador de código completaram mais tarefas no treino e não tiveram perda média nos pós-testes, e os de maior conhecimento prévio retiveram melhor (Kazemitabaar et al., 2023). Um tutor de IA desenhado com princípios pedagógicos superou aula ativa presencial em física universitária, com efeito de 0,63 e menos tempo (Kestin et al., 2025) (Gráfico 7). Apoio em tempo real a tutores humanos elevou em 4 pontos percentuais o domínio imediato, sem efeito significativo na prova anual (Wang et al., 2024).
 
 **Gráfico 7** – Mediana no pós-teste com tutor de IA e aula ativa
@@ -191,7 +183,6 @@ Há resultados contrários ou nulos. Iniciantes de 10 a 17 anos com gerador de c
 ![Mediana no pós-teste com tutor de IA e aula ativa](/autonomia/pt-PT/g07.svg)
 
 Fonte: Elaborado a partir de Kestin et al. (2025).
-
 
 A Tabela 1 resume os estudos experimentais que sustentam esta subseção e a seguinte.
 
@@ -229,7 +220,6 @@ Comparados a quem usou busca na web, universitários que usaram um modelo relata
 
 Fonte: Elaborado a partir de Stadler, Bannert e Sailer (2024).
 
-
 Um inquérito a 319 trabalhadores do conhecimento associou maior confiança na IA a menos pensamento crítico percebido e maior autoconfiança a mais, com o esforço a deslocar-se para verificar, integrar e supervisionar (Lee et al., 2025). Um estudo transversal com 666 pessoas no Reino Unido encontrou correlação negativa forte entre uso de IA e pensamento crítico autorrelatado, mediada em parte pela delegação (Gerlich, 2025). Nenhum dos dois demonstra declínio: ambos usam autorrelato, e no segundo é plausível que quem pensa menos criticamente use mais IA.
 
 O estudo com eletroencefalografia que popularizou a expressão dívida cognitiva relata menor conectividade em quem escreveu com modelo (Kosmyna et al., 2025). É um preprint pequeno, e um comentário aponta baixa potência, numerosas análises sem correção clara e interpretação além dos dados (Stankovic et al., 2025). Trata-se de hipótese a testar.
@@ -247,7 +237,6 @@ Numa experiência pré-registada, ideias fornecidas por GPT-4 elevaram a novidad
 ![Ganho em novidade e utilidade com ideias de GPT-4](/autonomia/pt-PT/g05.svg)
 
 Fonte: Elaborado a partir de Doshi e Hauser (2024).
-
 
 Sugestões com opinião embutida deslocam o que se escreve. Com 1.506 participantes, um assistente configurado para defender um lado dobrou a chance de o texto defender esse lado, produziu deslocamento pequeno nas respostas a um questionário posterior, e a maioria não percebeu a influência (Jakesch et al., 2023). Na investigação científica, há o alerta conceptual de que ferramentas de IA podem gerar ilusões de compreensão e monoculturas de método (Messeri; Crockett, 2024).
 
@@ -270,7 +259,6 @@ Na TIC Educação 2024, 70% dos alunos do ensino secundário utilizadores de int
 ![Uso de IA generativa e orientação em escolas brasileiras](/autonomia/pt-PT/g09.svg)
 
 Fonte: Elaborado a partir de Cetic.br (2025).
-
 
 A adoção é ampla e desigual. Pela TIC Domicílios 2025, 32% dos utilizadores de internet no país, cerca de 50 milhões de pessoas, usavam IA generativa: 69% na classe A contra 16% nas classes D e E, e 59% entre quem tem ensino superior contra 17% entre quem tem o ensino básico (CGI.br, 2025). A coleta foi feita entre março e agosto de 2025, e o comunicado é a fonte lida. A desigualdade importa para a tese: os efeitos, bons ou ruins, não chegam do mesmo modo a todos, e orientação costuma ser o recurso mais escasso. No debate académico brasileiro há posições firmes, como o editorial que recusa o uso de IA generativa para redigir textos e pareceres e pede discussão coletiva na educação em ciências (Azevedo; Santos, 2025); é argumento, não dado empírico. Não se localizaram, nas buscas feitas, ensaios controlados brasileiros além do citado na secção 5.2 (Barcaui, 2025), o que é um limite da busca antes de ser uma conclusão sobre a literatura.
 
@@ -354,7 +342,6 @@ A Figura 1 representa o modelo, e o Quadro 3 informa o grau de sustentação de 
 
 Fonte: Elaborada pelo autor.
 
-
 **Quadro 3** – Relações do modelo e grau de sustentação
 
 | Seta | Relação | Grau | Base |
@@ -386,7 +373,6 @@ A Figura 2 mostra a sequência.
 ![Fluxograma do Protocolo de Autonomia Cognitiva](/autonomia/pt-PT/fluxograma_pac.svg)
 
 Fonte: Elaborada pelo autor.
-
 
 Os passos têm apoio desigual. Formar posição antes de consultar responde à influência não percebida (Jakesch et al., 2023) e à ancoragem em ideias dadas (Doshi; Hauser, 2024). Consultar por pistas segue o contraste entre interfaces (Bastani et al., 2025). Contestar segue a queda de acerto fora da fronteira (Dell'Acqua et al., 2023). Investigar em várias fontes apoia-se no ensino de leitura lateral, que melhora a verificação, embora com adoção parcial (Brodsky et al., 2021). Reconstruir e validar decorrem da prática de recuperação (Roediger; Karpicke, 2006; Bjork; Bjork, 2011). A sequência completa nunca foi testada.
 
@@ -441,7 +427,6 @@ Delegar não é o mesmo que deixar de pensar, e produzir com ajuda não é o mes
 A resposta proporcional é preservar momentos de tentativa, verificação e prática sem apoio onde a capacidade importa, e aceitar o apoio onde ele libera esforço para algo melhor. Saber qual é qual continua sendo decisão de quem pensa.
 
 Respondendo à pergunta central: a exposição a conteúdo de baixa qualidade eleva o que precisa ser conferido, embora o efeito disso sobre capacidades não tenha sido medido; a delegação prejudica a aprendizagem em condições identificadas, sobretudo quando substitui a tentativa; e práticas que preservam a tentativa, a verificação e a reconstrução têm apoio parcial, nunca testado em conjunto.
-
 
 <h2 id="pt-a-41">Referências</h2>
 
@@ -624,7 +609,6 @@ WIKIPEDIA. Dead Internet theory. **Wikipedia**, 2026. Disponível em: <https://e
 ZHAI, Chunpeng; WIBOWO, Santoso; LI, Lily D. The effects of over-reliance on AI dialogue systems on students' cognitive abilities: a systematic review. **Smart Learning Environments**, v. 11, 2024. DOI: 10.1186/s40561-024-00316-7. Disponível em: <https://link.springer.com/article/10.1186/s40561-024-00316-7>. Acedido em: 30 dez. 2026.
 
 ÇETIN, İsmail. Large effects, fragile evidence: an umbrella review of meta-analyses on generative AI and learners' cognitive outcomes. **Research Square**, 2026. DOI: 10.21203/rs.3.rs-11962728/v1. Disponível em: <https://www.researchsquare.com/article/rs-11962728/v1>. Acedido em: 30 dez. 2026.
-
 
 <h2 id="pt-a-42">Glossário</h2>
 

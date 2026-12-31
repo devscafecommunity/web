@@ -3,7 +3,7 @@ title: "Are we ceasing to think? How to use artificial intelligence without hand
 toc: [{"id":"en-p-1","level":2,"text":"Three words to start with"},{"id":"en-p-2","level":2,"text":"The story of the \"dead\" internet"},{"id":"en-p-3","level":2,"text":"The experiment at school"},{"id":"en-p-4","level":2,"text":"Why the easy path fools us"},{"id":"en-p-5","level":2,"text":"When AI helps"},{"id":"en-p-6","level":2,"text":"How to be wary of bad content"},{"id":"en-p-7","level":2,"text":"For parents and teachers"},{"id":"en-p-8","level":2,"text":"Similar texts"},{"id":"en-p-9","level":2,"text":"An example"},{"id":"en-p-10","level":2,"text":"Six steps"},{"id":"en-p-11","level":2,"text":"Take care"},{"id":"en-p-12","level":2,"text":"In Brazil"},{"id":"en-p-13","level":2,"text":"What can be said"},{"id":"en-p-14","level":2,"text":"News by chat"},{"id":"en-p-15","level":2,"text":"Not everyone starts from the same place"},{"id":"en-p-16","level":2,"text":"To talk about"},{"id":"en-p-17","level":2,"text":"Glossary"},{"id":"en-p-18","level":2,"text":"References"}]
 ---
 
-*For readers from about 12 years old. Version of 31 December 2026, not yet reviewed by an adult specialist.*
+*For readers from about 12 years old. Version of 31 December 2026.*
 
 Many people already use artificial intelligence programs to do their homework. You type a maths question and, in a few seconds, the complete solution appears. By copying them all, the list is done in ten minutes. The problem usually shows up later, on the test, when you have to solve a similar question on your own.
 
