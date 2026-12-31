@@ -1,6 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
+import StudyReader from '@/components/StudyReader.astro';
 import { formatDate, otherLang, postPath, route, t } from '@/i18n';
 import { hasTranslation, type Post } from '@/utils/posts';
 
@@ -43,9 +44,17 @@ const alternate = translated ? postPath(slug, otherLang(lang)) : route('blog', o
       }
     </header>
     <div class="dither-rule" aria-hidden="true"></div>
-    <div class="prose">
-      <Content />
-    </div>
+    {
+      entry.data.study ? (
+        <div>
+          <StudyReader kind="study" start={lang === 'pt' ? 'pt-BR' : 'en'} />
+        </div>
+      ) : (
+        <div class="prose">
+          <Content />
+        </div>
+      )
+    }
     {!translated && <p class="mono muted">{t(lang, 'blog.untranslated')}</p>}
   </article>
 </Base>

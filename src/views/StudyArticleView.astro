@@ -1,0 +1,46 @@
+---
+import Base from '@/layouts/Base.astro';
+import StudyReader from '@/components/StudyReader.astro';
+import { otherLang, route, t, type Lang } from '@/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const title = lang === 'pt' ? 'Autonomia cognitiva: o artigo' : 'Cognitive autonomy: the article';
+const lead =
+  lang === 'pt'
+    ? 'Há erosão da autonomia cognitiva na era da inteligência artificial generativa? O artigo completo.'
+    : 'Is cognitive autonomy eroding in the age of generative artificial intelligence? The full article.';
+---
+
+<Base
+  lang={lang}
+  title={title}
+  description={lead}
+  current="content"
+  alternate={`${route('papers', otherLang(lang))}autonomia-cognitiva/`}
+  article
+>
+  <article class="wrap article">
+    <p class="mono"><a href={route('papers', lang)}>← {t(lang, 'papers.title')}</a></p>
+    <header class="stack-m">
+      <h1 class="title-xl">{title}</h1>
+      <p class="lead muted">{lead}</p>
+      <p class="mono muted">Patrick Oliveira Vagetti (DevFalconszz) · 2026</p>
+    </header>
+    <div class="dither-rule" aria-hidden="true"></div>
+    <StudyReader kind="article" start={lang === 'pt' ? 'pt-BR' : 'en'} />
+  </article>
+</Base>
+
+<style>
+  .article {
+    padding-block: 2rem var(--section);
+  }
+
+  .article > :global(* + *) {
+    margin-top: 2.5rem;
+  }
+</style>

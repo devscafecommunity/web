@@ -10,7 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const sections = [
   { key: 'library', count: books.length, unit: t(lang, 'content.count.library') },
-  { key: 'papers', count: papers.length, unit: t(lang, 'content.count.papers') },
+  { key: 'papers', count: papers.length + 1, unit: t(lang, 'content.count.papers') },
   { key: 'courses', count: guides.length, unit: t(lang, 'content.count.courses') },
 ] as const;
 ---

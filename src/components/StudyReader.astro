@@ -1,0 +1,366 @@
+---
+import { getCollection, render } from 'astro:content';
+import { route } from '@/i18n';
+
+/* Leitor do estudo: o mesmo texto em três línguas e, no blog, em duas versões. */
+
+type Code = 'pt-BR' | 'pt-PT' | 'en';
+type Version = 'cientifica' | 'popular' | 'artigo';
+
+interface Props {
+  kind: 'study' | 'article';
+  start: Code;
+}
+
+const { kind, start } = Astro.props;
+
+const LANGUAGES = [
+  {
+    code: 'pt-BR',
+    folder: 'pt-br',
+    site: 'pt',
+    button: 'Português (BR)',
+    versions: 'Versão do texto',
+    scientific: 'Versão científica',
+    popular: 'Versão popular',
+    contents: 'Sumário',
+    article: 'Ler o artigo completo',
+    pdf: 'Baixar o artigo em PDF',
+  },
+  {
+    code: 'pt-PT',
+    folder: 'pt-pt',
+    site: 'pt',
+    button: 'Português (PT)',
+    versions: 'Versão do texto',
+    scientific: 'Versão científica',
+    popular: 'Versão popular',
+    contents: 'Índice',
+    article: 'Ler o artigo completo',
+    pdf: 'Descarregar o artigo em PDF (só em português do Brasil)',
+  },
+  {
+    code: 'en',
+    folder: 'en',
+    site: 'en',
+    button: 'English',
+    versions: 'Text version',
+    scientific: 'Scientific version',
+    popular: 'Popular version',
+    contents: 'Contents',
+    article: 'Read the full article',
+    pdf: 'Download the article as PDF (Brazilian Portuguese only)',
+  },
+] as const;
+
+const versions: readonly Version[] = kind === 'study' ? ['cientifica', 'popular'] : ['artigo'];
+const first = versions[0] ?? 'artigo';
+const entries = await getCollection('study');
+const find = (id: string) => {
+  const entry = entries.find((item) => item.id === id);
+  if (!entry) throw new Error(`Falta o texto ${id} em src/content/study`);
+  return entry;
+};
+
+const panels = await Promise.all(
+  LANGUAGES.flatMap((language) =>
+    versions.map(async (version) => {
+      const entry = find(`${language.folder}/${version}`);
+      const { Content } = await render(entry);
+      const extra = kind === 'article' ? find(`${language.folder}/siglas`) : undefined;
+      const Abbreviations = extra ? (await render(extra)).Content : undefined;
+      return { language, version, entry, Content, abbreviationsTitle: extra?.data.title, Abbreviations };
+    }),
+  ),
+);
+---
+
+<div class="study stack-l" data-study data-lang={start} data-version={first}>
+  <div class="study__controls" data-controls hidden>
+    <div class="study__group" role="group" aria-label="Idioma / Language">
+      {
+        LANGUAGES.map((language) => (
+          <button
+            type="button"
+            class="study__button"
+            lang={language.code}
+            data-set-lang={language.code}
+            aria-pressed={language.code === start ? 'true' : 'false'}
+          >
+            {language.button}
+          </button>
+        ))
+      }
+    </div>
+    {
+      kind === 'study' &&
+        LANGUAGES.map((language) => (
+          <div
+            class="study__group"
+            role="group"
+            lang={language.code}
+            aria-label={language.versions}
+            data-chrome-lang={language.code}
+            hidden={language.code !== start}
+          >
+            <button type="button" class="study__button" data-set-version="cientifica" aria-pressed="true">
+              {language.scientific}
+            </button>
+            <button type="button" class="study__button" data-set-version="popular" aria-pressed="false">
+              {language.popular}
+            </button>
+          </div>
+        ))
+    }
+  </div>
+
+  {
+    panels.map(({ language, version, entry, Content, abbreviationsTitle, Abbreviations }) => (
+      <section
+        class="study__panel stack-m"
+        lang={language.code}
+        data-panel
+        data-panel-lang={language.code}
+        data-panel-version={version}
+        hidden={language.code !== start || version !== first}
+      >
+        <h2 class="study__title title-m">{entry.data.title}</h2>
+        <p class="study__links mono">
+          {kind === 'study' && (
+            <a href={`${route('papers', language.site)}autonomia-cognitiva/?idioma=${language.code}`}>
+              {language.article} →
+            </a>
+          )}
+          <a href="/autonomia/artigo.pdf">{language.pdf}</a>
+        </p>
+        <details class="study__toc">
+          <summary class="mono">{language.contents}</summary>
+          <ul role="list">
+            {entry.data.toc.map((item) => (
+              <li class:list={[{ 'study__toc-sub': item.level > 2 }]}>
+                <a href={`#${item.id}`}>{item.text}</a>
+              </li>
+            ))}
+          </ul>
+        </details>
+        {Abbreviations && (
+          <details class="study__toc">
+            <summary class="mono">{abbreviationsTitle}</summary>
+            <div class="study__body">
+              <Abbreviations />
+            </div>
+          </details>
+        )}
+        <div class="prose study__body">
+          <Content />
+        </div>
+      </section>
+    ))
+  }
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-study]')) {
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
+    const groups = Array.from(root.querySelectorAll<HTMLElement>('[data-chrome-lang]'));
+    const langButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-set-lang]'));
+    const versionButtons = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-set-version]'));
+    const controls = root.querySelector<HTMLElement>('[data-controls]');
+    let lang = root.dataset['lang'] ?? 'pt-BR';
+    let version = root.dataset['version'] ?? 'cientifica';
+
+    const apply = () => {
+      for (const panel of panels) {
+        panel.hidden = panel.dataset['panelLang'] !== lang || panel.dataset['panelVersion'] !== version;
+      }
+      for (const group of groups) group.hidden = group.dataset['chromeLang'] !== lang;
+      for (const button of langButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset['setLang'] === lang));
+      }
+      for (const button of versionButtons) {
+        button.setAttribute('aria-pressed', String(button.dataset['setVersion'] === version));
+      }
+    };
+
+    const url = new URL(window.location.href);
+    const wanted = url.searchParams.get('idioma');
+    if (wanted && panels.some((panel) => panel.dataset['panelLang'] === wanted)) lang = wanted;
+
+    const hash = url.hash.slice(1);
+    const target = hash ? root.querySelector<HTMLElement>(`[id="${CSS.escape(hash)}"]`) : null;
+    const owner = target?.closest<HTMLElement>('[data-panel]');
+    if (owner) {
+      lang = owner.dataset['panelLang'] ?? lang;
+      version = owner.dataset['panelVersion'] ?? version;
+    } else if (hash === 'popular' && versionButtons.length > 0) {
+      version = 'popular';
+    }
+
+    for (const button of langButtons) {
+      button.addEventListener('click', () => {
+        lang = button.dataset['setLang'] ?? lang;
+        apply();
+      });
+    }
+    for (const button of versionButtons) {
+      button.addEventListener('click', () => {
+        version = button.dataset['setVersion'] ?? version;
+        const next = new URL(window.location.href);
+        next.hash = version === 'popular' ? 'popular' : '';
+        history.replaceState(null, '', next);
+        apply();
+      });
+    }
+
+    if (controls) controls.hidden = false;
+    apply();
+    target?.scrollIntoView();
+  }
+</script>
+
+<style is:global>
+  @font-face {
+    font-family: 'OpenDyslexic';
+    src: url('/fonts/opendyslexic-latin-400-normal.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'OpenDyslexic';
+    src: url('/fonts/opendyslexic-latin-400-italic.woff2') format('woff2');
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'OpenDyslexic';
+    src: url('/fonts/opendyslexic-latin-700-normal.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'OpenDyslexic';
+    src: url('/fonts/opendyslexic-latin-700-italic.woff2') format('woff2');
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+  }
+</style>
+
+<style>
+  .study__controls,
+  .study__group,
+  .study__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .study__controls {
+    justify-content: space-between;
+    gap: 0.75rem 2rem;
+  }
+
+  .study__links {
+    gap: 0.25rem 1.5rem;
+  }
+
+  .study__button {
+    min-height: 44px;
+    padding: 0.45rem 0.8rem;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+    cursor: pointer;
+  }
+
+  .study__button:hover {
+    border-color: var(--muted);
+    color: var(--ink);
+  }
+
+  .study__button[aria-pressed='true'] {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .study__title,
+  .study__toc,
+  .study__body {
+    font-family: 'OpenDyslexic', var(--font-sans);
+  }
+
+  .study__title {
+    max-width: var(--measure);
+    line-height: 1.4;
+    letter-spacing: 0;
+  }
+
+  .study__toc {
+    max-width: var(--measure);
+    padding-block: 0.75rem;
+    border-block: 1px solid var(--line);
+  }
+
+  .study__toc summary {
+    cursor: pointer;
+  }
+
+  .study__toc li {
+    margin-top: 0.5rem;
+  }
+
+  .study__toc-sub {
+    padding-left: 1.3em;
+  }
+
+  .study__body {
+    line-height: 1.75;
+    overflow-wrap: break-word;
+  }
+
+  .study__body :global(:is(h2, h3, h4)) {
+    font-family: 'OpenDyslexic', var(--font-sans);
+    line-height: 1.4;
+    letter-spacing: 0;
+    scroll-margin-top: 1rem;
+  }
+
+  .study__body :global(a) {
+    overflow-wrap: anywhere;
+  }
+
+  .study__body :global(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 0.85em;
+  }
+
+  .study__body :global(:is(th, td)) {
+    padding: 0.5em 0.7em;
+    border: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  /* Os gráficos têm texto escuro: assentam num cartão claro. */
+  .study__body :global(p:has(> img)) {
+    padding: 1rem;
+    background: var(--ink);
+  }
+
+  .study__body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
+    mix-blend-mode: multiply;
+  }
+</style>
